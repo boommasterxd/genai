@@ -1,0 +1,21 @@
+{
+  "pair_id": "schaefer-pair2",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "From Memorization to Parameter Interference: How Overtraining Experts Harms Model Merging",
+    "authors": "Stefan Horoi, Guy Wolf, Eugene Belilovsky, Gintare Karolina Dziugaite",
+    "year": 2026,
+    "doi_or_url": "https://arxiv.org/abs/2506.14126v2"
+  },
+  "paper_b": {
+    "title": "Are We Merging the Right Models? Impact of Expert Training Duration on Model Merging for LLMs",
+    "authors": "Nikita Kozodoi, Zainab Afolabi, Jack Butler",
+    "year": 2026,
+    "doi_or_url": "https://arxiv.org/abs/2607.11997v2"
+  },
+  "conflicting_claim": "Training the expert models for longer makes the TIES merge less accurate.",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Section 3.2, Figure 2 (middle panel, pp. 5–6): The authors use T5-Base with LoRA rank 8. After 128 steps, the TIES merge scores 68.6% on average across seven tasks. After 2,048 steps, the merge loses 9.9 percentage points. The separate models still get better.",
+  "evidence_b": "Section 3 (p. 2) and Figure 1 (p. 4): For each Qwen 3.5 expert, the authors find the step with the lowest validation loss. With QLoRA rank 16, the best average TIES score comes at three times that many steps. Tables 3–5 (p. 9): Taking the best later score for each of the four tasks gives a gain of 2.5 to 8.7 percentage points over merging at the best validation step.",
+  "explanation": "The later TIES merge is worse with T5-Base. For Qwen, the merge does better when the experts train past their best step on the validation data. The papers use different models, tasks, and ways to measure training time."
+}

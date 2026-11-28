@@ -1,0 +1,21 @@
+{
+  "pair_id": "schaefer-pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Navigating the Accuracy-Size Trade-Off with Flexible Model Merging",
+    "authors": "Akash Dhasade, Divyansh Jhunjhunwala, Milos Vujasinovic, Gauri Joshi, Anne-Marie Kermarrec",
+    "year": 2026,
+    "doi_or_url": "https://arxiv.org/abs/2505.23209v3"
+  },
+  "paper_b": {
+    "title": "Change Partners at Every Layer: Balanced Random Regrouping for Model Merging",
+    "authors": "Kaiyang Li, Shaobo Han, Shihao Ji",
+    "year": 2026,
+    "doi_or_url": "https://arxiv.org/abs/2611.33308v1"
+  },
+  "conflicting_claim": "When the merged models are about the same size, grouping similar experts usually works better than picking them at random.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Section 4.3, Figure 6 (pp. 9–10): The authors test FlexMerge on eight ViT-B/32 tasks. At the same model size, picking similar blocks usually gives better scores than picking at random. The figure shows this for Task Arithmetic and Consensus. With TIES, random picks do a little better (Appendix C.8, pp. 27–28).",
+  "evidence_b": "Section 3.4, Table 4(b) (p. 5): The authors put 100 ViT-B/32 experts into ten equal groups. Random picks win seven of eight tests. With Task Arithmetic and new groups for each weight matrix, random picks score 61.87% and similar groups score 60.37%. In Appendix B.5 (pp. 11–13), random picks win 17 of 20 tests.",
+  "explanation": "Picking similar blocks usually works better in FlexMerge. In the other paper, random picks usually work better. Li et al. test more tasks and make all groups the same size."
+}

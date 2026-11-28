@@ -1,0 +1,21 @@
+{
+  "pair_id": "schaefer-pair1",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Editing Models with Task Arithmetic",
+    "authors": "Gabriel Ilharco, Marco Tulio Ribeiro, Mitchell Wortsman, Suchin Gururangan, Ludwig Schmidt, Hannaneh Hajishirzi, Ali Farhadi",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2212.04089v3"
+  },
+  "paper_b": {
+    "title": "Model Merging with SVD to Tie the KnOTS",
+    "authors": "George Stoica, Pratik Ramesh, Boglarka Ecsedi, Leshem Choshen, Judy Hoffman",
+    "year": 2024,
+    "doi_or_url": "https://arxiv.org/abs/2410.19735v1"
+  },
+  "conflicting_claim": "Two task vectors may work well together because they are almost at a right angle.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 4.1, Figure 2 (p. 5): The authors add two CLIP task vectors at a time. On average, the merged model keeps 98.9% of the accuracy of the two separate models. Section 6, Figure 5 (p. 7): Most pairs of vectors are close to a right angle. The authors think this may help keep one task from making the other worse.",
+  "evidence_b": "Section 3.1 (p. 4): In a small example, two vectors are at a right angle. Adding them changes the answers of at least one model, even if the authors change how much of each vector they use. Figure 2a (p. 5) shows that the changes from Paper A's fully fine-tuned CLIP models give similar outputs for the same input.",
+  "explanation": "Both papers agree that the CLIP merge in Paper A works well. Ilharco et al. think the angle may help. Stoica et al. show that a merge can fail even with that angle."
+}
