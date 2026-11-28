@@ -4,10 +4,7 @@
 
 ## Assignment 1
 
-[Assignment 1 handout (PDF)](assignments/assignment-1/assignment-1-prompting.pdf)
-
-The [Assignment 1 README](assignments/assignment-1/README.md) will contain an
-explanation of the task and instructions for running the code.
+[README.md](assignments/assignment-1/README.md)
 
 ## Assignment 2
 
