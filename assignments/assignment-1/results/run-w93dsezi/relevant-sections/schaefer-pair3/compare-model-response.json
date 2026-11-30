@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether using cosine similarity to select or group components for model merging outperforms random selection or grouping.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A reports that cosine similarity generally outperforms random block selection on ViT-B/32 over 8 tasks for FLEXMERGE, EMR-MERGING, and most other tested cases (with TIES-MERGING as an exception), whereas Paper B reports that random grouping is more accurate than task-vector cosine-similarity grouping in seven of eight comparisons on ViT-B/32 over 100 tasks. These opposing findings arise because the two studies use different setups and merging algorithms: Paper A evaluates block selection in FLEXMERGE, TIES-MERGING, and EMR-MERGING on 8 tasks, while Paper B evaluates 10 equal-sized clusters with TA and TSV-M on 100 tasks. Neither text provides overlapping evaluations on the same merging methods or details on Paper A's exact accuracy scores and other tested cases, leaving a direct comparison incomplete."
+}
