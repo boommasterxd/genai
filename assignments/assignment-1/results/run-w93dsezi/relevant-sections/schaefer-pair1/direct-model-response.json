@@ -1,5 +1,0 @@
-{
-  "conflicting_claim": "Whether orthogonality between task vectors is sufficient to enable merging models via weight addition with minimal interference.",
-  "conflict_type": "contradictory_results",
-  "explanation": "Paper A observes that task vectors from different tasks are nearly orthogonal in cosine similarity and speculates that this orthogonality allows them to be added together with minimal interference. In contrast, Paper B shows with an explicit example that orthogonal task vectors can still catastrophically harm performance when merged, and instead attributes non-disruptive merging in FFT models to well-aligned intermediate representations (high CKA). However, the excerpts do not explicitly confirm whether Paper A is the Ilharco et al. (2023) paper cited in Paper B, nor do they provide the full details of the models f^(1) and f^(2) to show how broadly Paper B's counterexample applies."
-}

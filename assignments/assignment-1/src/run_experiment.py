@@ -1,4 +1,4 @@
-"""Run both prompting strategies on the three paper pairs."""
+"""Run both prompts on all three paper pairs."""
 
 import argparse
 import json
@@ -117,9 +117,9 @@ def ask_gemini(api_key: str, prompt: str) -> dict:
         error.close()
         raise RuntimeError(f"Gemini returned HTTP {error.code}.") from None
     except (URLError, HTTPException, TimeoutError):
-        raise RuntimeError("Could not receive a response from Gemini.") from None
+        raise RuntimeError("Could not get a reply from Gemini.") from None
     except ValueError:
-        raise RuntimeError("Gemini did not return a valid API response.") from None
+        raise RuntimeError("Gemini sent a reply in the wrong format.") from None
 
 
 # Get the final answer from the API response.
@@ -139,7 +139,7 @@ def model_text(interaction: dict) -> str:
 def validate_answer(text: str) -> str:
     answer = json.loads(text)
     if not isinstance(answer, dict) or answer.keys() != ANSWER_SCHEMA["properties"].keys():
-        raise ValueError("The response must contain exactly the three required fields.")
+        raise ValueError("The answer must have exactly the three JSON fields.")
     if any(not isinstance(value, str) or not value.strip() for value in answer.values()):
         raise ValueError("Every field must contain text.")
     conflict_type = answer["conflict_type"]
@@ -167,7 +167,7 @@ def save_answer(path: Path, interaction: dict) -> Optional[str]:
     return conflict_type
 
 
-# Send requests in small groups and compare the saved answers.
+# Send each group of requests and check the answers.
 def run_requests(
     api_key: str,
     runs: list[tuple[Path, str]],
@@ -178,6 +178,7 @@ def run_requests(
     finished = 0
     valid_count = 0
     match_count = 0
+    last_was_mismatch = False
     with ThreadPoolExecutor(max_workers=workers) as executor:
         for start in range(0, len(runs), workers):
             group = runs[start:start + workers]
@@ -188,6 +189,7 @@ def run_requests(
             for request in as_completed(requests):
                 path = requests[request]
                 finished += 1
+                last_was_mismatch = False
                 print(f"[{finished}/{len(runs)}] {path}", flush=True)
                 try:
                     interaction = request.result()
@@ -200,12 +202,16 @@ def run_requests(
                     continue
                 expected = gold_labels[path.parent.name]
                 match = predicted == expected
+                last_was_mismatch = not match
                 valid_count += 1
                 match_count += match
                 status = "Match" if match else "Mismatch"
-                print(f"  {status} | model: {predicted} | gold: {expected}", flush=True)
+                line_end = "\n" if match else "\n\n"
+                print(f"  {status} | model: {predicted} | gold: {expected}", end=line_end, flush=True)
             if request_failed:
                 break
+    if not last_was_mismatch:
+        print(flush=True)
     return valid_count, match_count
 
 
@@ -214,7 +220,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output-dir", type=Path, default=ASSIGNMENT_DIR / "results",
-        help="Parent folder for the new run folder (default: Assignment 1 results/).",
+        help="Where to save runs (default: Assignment 1 results/).",
     )
     parser.add_argument(
         "--workers", type=int, choices=(1, 2), default=2,
@@ -230,13 +236,16 @@ def main() -> int:
         gold_labels = load_gold_labels({path.parent.name for path, _ in runs})
         args.output_dir.mkdir(parents=True, exist_ok=True)
         run_dir = Path(mkdtemp(prefix="run-", dir=args.output_dir))
-        print(f"Model: {MODEL}\nResults: {run_dir}\nParallel requests: {args.workers}\n", flush=True)
+        print(
+            f"Model: {MODEL}\nResults: {run_dir}\nParallel requests: {args.workers}\n",
+            flush=True,
+        )
         valid_count, match_count = run_requests(api_key, runs, run_dir, args.workers, gold_labels)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1
 
-    print(f"\nSaved {valid_count}/{len(runs)} valid JSON answers.")
+    print(f"Saved {valid_count}/{len(runs)} valid JSON answers.")
     print(f"Conflict type matches: {match_count}/{valid_count}.")
     return 0 if valid_count == len(runs) else 1
 

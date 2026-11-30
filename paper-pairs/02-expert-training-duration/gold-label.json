@@ -13,9 +13,9 @@
     "year": 2026,
     "doi_or_url": "https://arxiv.org/abs/2607.11997v2"
   },
-  "conflicting_claim": "Training the expert models for longer makes the TIES merge less accurate.",
-  "conflict_type": "definition_scope_mismatch",
-  "evidence_a": "Section 3.2, Figure 2 (middle panel, pp. 5–6): The authors use T5-Base with LoRA rank 8. After 128 steps, the TIES merge scores 68.6% on average across seven tasks. After 2,048 steps, the merge loses 9.9 percentage points. The separate models still get better.",
-  "evidence_b": "Section 3 (p. 2) and Figure 1 (p. 4): For each Qwen 3.5 expert, the authors find the step with the lowest validation loss. With QLoRA rank 16, the best average TIES score comes at three times that many steps. Tables 3–5 (p. 9): Taking the best later score for each of the four tasks gives a gain of 2.5 to 8.7 percentage points over merging at the best validation step.",
-  "explanation": "The later TIES merge is worse with T5-Base. For Qwen, the merge does better when the experts train past their best step on the validation data. The papers use different models, tasks, and ways to measure training time."
+  "conflicting_claim": "Does training the expert models for longer help or hurt TIES-Merging?",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Section 3.2, Figure 2 (middle panel, pp. 5–6): The authors use T5-Base with LoRA rank 8. They test seven tasks. At 128 steps, the TIES merge scores 68.6% on average. At 2,048 steps, the score is 9.9 percentage points lower. The separate models still get better.",
+  "evidence_b": "Section 3 (p. 2) and Figure 1 (p. 4): The authors use Qwen 3.5 with QLoRA rank 16. For each expert, they find the training step with the lowest loss on the validation data. TIES gets its best average score at three times that number of steps. Tables 3–5 (p. 9): The authors also find the best later score for each of the four tasks. They take the average of those scores. It is 2.5 to 8.7 percentage points higher than the TIES score at the best step on the validation data. The gain depends on the model size.",
+  "explanation": "Horoi et al. train T5-Base experts for longer, and the TIES score goes down. Kozodoi et al. keep training Qwen experts after their best step on the validation data. In their tests, the TIES score goes up. The papers use different models, tasks, and ways to measure training time."
 }

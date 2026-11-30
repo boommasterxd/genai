@@ -20,6 +20,14 @@
     "excerpts": [
       {
         "location": "Section 3.1, p. 4",
+        "text": "Previous works Ilharco et al. (2023); Yadav et al. (2023); Tang et al. (2024) use “task-vector orthogonality” as a proxy for understanding when merging is difficult."
+      },
+      {
+        "location": "Section 3.1, p. 4",
+        "text": "Task-vector orthogonality may not reliably measure merge potential. To see why, consider a simple toy example."
+      },
+      {
+        "location": "Section 3.1, p. 4",
         "text": "Calculating the task-vectors of f^(1) and f^(2) give [1,1] and [−1,1] respectively—making them orthogonal. However, it is trivial to see that merging their model weights catastrophically affects the performance of at least one model."
       },
       {
