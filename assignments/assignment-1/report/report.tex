@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{booktabs}
+
+\title{Assignment 1: Detecting Scientific Conflicts with Prompting\\
+  \large Engineering with Generative AI}
+\author{Yannick Schäfer\InputIfFileExists{student-id.tex}{}{}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Paper pairs}
+\subsection{Pair 1: Task-vector angles}
+\subsection{Pair 2: Training time}
+\subsection{Pair 3: Grouping experts}
+
+\section{Prompts}
+\subsection{Direct prompt}
+\subsection{Comparison prompt}
+
+\section{Results}
+% Count a claim as a hit if it names the same point as the gold label.
+% For pair 2, this means the effect of longer training on TIES-Merging.
+% Explanation scores assess the content separately from the conflict type.
+% 1 = wrong, 2 = related but a different claim, 3 = partly right,
+% 4 = mostly right with small gaps, 5 = as good as the gold explanation.
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Results from three runs. Scores (1--5) are draft averages.}
+  \begin{tabular}{@{}ll*{6}{c}@{}}
+    \toprule
+    & & \multicolumn{3}{c}{Abstracts} & \multicolumn{3}{c}{Selected sections} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+    Pair & Prompt & Type hits & Claim hits & Mean score & Type hits & Claim hits & Mean score \\
+    \midrule
+    1 & Direct     & 0/3 & 0/3 & 2.0 & 0/3 & 3/3 & 4.0 \\
+    1 & Comparison & 0/3 & 0/3 & 2.0 & 0/3 & 3/3 & 4.0 \\
+    2 & Direct     & 3/3 & 0/3 & 3.0 & 3/3 & 3/3 & 4.0 \\
+    2 & Comparison & 3/3 & 0/3 & 3.0 & 0/3 & 3/3 & 4.0 \\
+    3 & Direct     & 0/3 & 0/3 & 2.0 & 3/3 & 3/3 & 5.0 \\
+    3 & Comparison & 0/3 & 0/3 & 2.0 & 0/3 & 3/3 & 5.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Model error}
+
+\section{What the abstracts leave out}
+
+\section{Use of AI tools}
+
+\end{document}
