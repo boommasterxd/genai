@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "The two papers disagree on whether TIES-Merging peaks early and degrades with longer expert training or peaks well past the expert's optimal training duration (T*).",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A states that in the NLP setting TIES peaks early at 128 steps and drops by 9.9% at 2048 steps even as expert models keep improving, which points to contradictory_results as the main conflict. In contrast, Paper B reports that TIES-Merging peaks well past the expert validation optimum T* (at 1.5-3x T* for 0.8B and 2B models and 3-5x T* for 4B models), exceeding its T* score by 2.5-8.7 percentage points. Although both papers find that simple averaging degrades with longer training, they give opposite answers regarding TIES-Merging's behavior relative to expert training progress. More information is missing to explain the discrepancy, such as how Paper A's fixed step counts compare to Paper B's validation loss optimum T* and whether differences in models and setups (T5-Base with LoRA r = 8 versus Qwen 3.5 with QLoRA r = 16) drive the opposite findings."
+}
