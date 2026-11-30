@@ -1,0 +1,23 @@
+{
+  "pair_id": "schaefer-pair1",
+  "paper_a": {
+    "title": "Editing Models with Task Arithmetic",
+    "pdf_path": "paper-pairs/01-task-vector-orthogonality/ilharco-editing-models-with-task-arithmetic.pdf",
+    "excerpts": [
+      {
+        "location": "Abstract, p. 1",
+        "text": "Changing how pre-trained models behave—e.g., improving their performance on a downstream task or mitigating biases learned during pre-training—is a common practice when developing machine learning systems. In this work, we propose a new paradigm for steering the behavior of neural networks, centered around task vectors. A task vector specifies a direction in the weight space of a pre-trained model, such that movement in that direction improves performance on the task. We build task vectors by subtracting the weights of a pre-trained model from the weights of the same model after fine-tuning on a task. We show that these task vectors can be modified and combined together through arithmetic operations such as negation and addition, and the behavior of the resulting model is steered accordingly. Negating a task vector decreases performance on the target task, with little change in model behavior on control tasks. Moreover, adding task vectors together can improve performance on multiple tasks at once. Finally, when tasks are linked by an analogy relationship of the form “A is to B as C is to D”, combining task vectors from three of the tasks can improve performance on the fourth, even when no data from the fourth task is used for training. Overall, our experiments with several models, modalities and tasks show that task arithmetic is a simple, efficient and effective way of editing models."
+      }
+    ]
+  },
+  "paper_b": {
+    "title": "Model Merging with SVD to Tie the KnOTS",
+    "pdf_path": "paper-pairs/01-task-vector-orthogonality/stoica-model-merging-with-svd-to-tie-the-knots.pdf",
+    "excerpts": [
+      {
+        "location": "Abstract, p. 1",
+        "text": "Recent model merging methods demonstrate that the parameters of fully-finetuned models specializing in distinct tasks can be combined into one model capable of solving all tasks without retraining. Yet, this success does not transfer well when merging LoRA finetuned models. We study this phenomenon and observe that the weights of LoRA finetuned models showcase a lower degree of alignment compared to their fully-finetuned counterparts. We hypothesize that improving this alignment is key to obtaining better LoRA model merges, and propose KnOTS to address this problem. KnOTS uses the SVD to jointly transform the weights of different LoRA models into an aligned space, where existing merging methods can be applied. In addition, we introduce a new benchmark that explicitly evaluates whether merged models are general models. Notably, KnOTS consistently improves LoRA merging by up to 4.3% across several vision and language benchmarks, including our new setting. We release our code at: https://github.com/gstoica27/KnOTS."
+      }
+    ]
+  }
+}

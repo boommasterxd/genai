@@ -1,0 +1,35 @@
+{
+  "pair_id": "schaefer-pair3",
+  "paper_a": {
+    "title": "Navigating the Accuracy-Size Trade-Off with Flexible Model Merging",
+    "pdf_path": "paper-pairs/03-expert-grouping/dhasade-navigating-the-accuracy-size-trade-off.pdf",
+    "excerpts": [
+      {
+        "location": "Section 4.3, p. 9",
+        "text": "Ablations on the merging procedure. We ablate on the similarity functions (min, max, average, comparing unified vectors) for Equation (1) and merging orders (left-to-right, right-to-left, greedy) in FLEXMERGE using the ViT-B/32 model on 8 tasks. We also investigate random block selection over cosine similarity."
+      },
+      {
+        "location": "Figure 6 caption, p. 10",
+        "text": "Ablation results for FLEXMERGE reveal that the min similarity strategy and greedy merging perform the best, while cosine similarity generally outperforms random selection."
+      },
+      {
+        "location": "Figure 20 caption, p. 27",
+        "text": "For TIES-MERGING, its trimming component makes similarity comparisons noisy. Hence, random selection performs slightly better than cosine. In contrast, cosine similarity performs better on EMR-MERGING and most other cases (see also Figures 6 and 19)."
+      }
+    ]
+  },
+  "paper_b": {
+    "title": "Change Partners at Every Layer: Balanced Random Regrouping for Model Merging",
+    "pdf_path": "paper-pairs/03-expert-grouping/li-change-partners-at-every-layer.pdf",
+    "excerpts": [
+      {
+        "location": "Section 3.4, p. 5",
+        "text": "To isolate partner selection, we cluster the experts into ten equal-sized groups by task-vector cosine similarity, either once for the whole network or separately for each weight matrix. Random groups are more accurate in seven of the eight comparisons of Table 4(b), by 1.5–3.9 points; the exception is TA with a shared grouping."
+      },
+      {
+        "location": "Table 4(b), selected rows and caption excerpt, p. 5",
+        "text": "                        Shared                 Per matrix\nMerging          Random    Similarity    Random    Similarity\nTA               57.40     57.73         61.87     60.37\nTSV-M            73.79     71.22         78.38     75.26\n\nMean test accuracy (%) over 100 tasks with ViT-B/32, K=10 and validation-selected α."
+      }
+    ]
+  }
+}

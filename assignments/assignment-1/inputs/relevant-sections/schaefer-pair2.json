@@ -1,0 +1,39 @@
+{
+  "pair_id": "schaefer-pair2",
+  "paper_a": {
+    "title": "From Memorization to Parameter Interference: How Overtraining Experts Harms Model Merging",
+    "pdf_path": "paper-pairs/02-expert-training-duration/horoi-from-memorization-to-parameter-interference.pdf",
+    "excerpts": [
+      {
+        "location": "Section 3.2, p. 5",
+        "text": "We add LoRA adapters at every linear layer of the original ViT-B-32 and T5-Base models. We use LoRA rank r = 8, scaling parameter α = 32 and learning rates 1e-4 and 5e-4 for the ViT and T5 models respectively."
+      },
+      {
+        "location": "Section 3.2, Figure 2 middle panel, pp. 5–6",
+        "text": "In the NLP setting, methods reach peak merging performance at different but consistently short durations, between 64 and 512 steps: Iso-CTS peaks earliest at 64 steps (63.4%), TIES, Iso-C and TSV-M at 128 (68.6%, 64.6% and 67.4%), TA and DARE at 256 (68.5% and 67.1%), and Average latest at 512 (66.5%). Expert models, however, continue to improve, reaching an average accuracy of 81.9% at 2048 steps. Despite this, merging at 2048 steps harms every method, with drops of 2.2–2.9% for Iso-C, Average and Iso-CTS, 3.6–4.6% for DARE, TSV-M and TA, and a striking 9.9% for TIES."
+      }
+    ]
+  },
+  "paper_b": {
+    "title": "Are We Merging the Right Models? Impact of Expert Training Duration on Model Merging for LLMs",
+    "pdf_path": "paper-pairs/02-expert-training-duration/kozodoi-are-we-merging-the-right-models.pdf",
+    "excerpts": [
+      {
+        "location": "Section 3, p. 2",
+        "text": "We use the Qwen 3.5 model family (Qwen Team, 2026) at three scales: 0.8B, 2B, and 4B total parameters. All experts are fine-tuned with QLoRA (Dettmers et al., 2024), i.e. low-rank adapters at rank r = 16 on top of a 4-bit quantized base model, targeting all attention and MLP projection modules."
+      },
+      {
+        "location": "Section 3, p. 2",
+        "text": "For each domain and model size, we identify the validation optimum T* independently, defined as the training step with minimum loss on that domain’s held-out validation split (1K examples)."
+      },
+      {
+        "location": "Section 4.1, p. 3",
+        "text": "Simple Averaging achieves its best performance in the undertrained regime (0.25–0.75× T*) and degrades with longer training, losing 14–23 percentage points on average by 5× T* (and up to 45 points on individual domains such as Math). In contrast, TIES-Merging peaks well past T* (at 1.5–3× T* for 0.8B and 2B, and 3–5× T* for 4B), exceeding its T* score by 2.5–8.7 percentage points."
+      },
+      {
+        "location": "Appendix A, Table 6 caption, p. 10",
+        "text": "Range of optimal training durations (multiples of T*) per method across the four accuracy domains, by model size."
+      }
+    ]
+  }
+}

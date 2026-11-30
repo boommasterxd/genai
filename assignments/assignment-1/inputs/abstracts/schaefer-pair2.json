@@ -1,0 +1,23 @@
+{
+  "pair_id": "schaefer-pair2",
+  "paper_a": {
+    "title": "From Memorization to Parameter Interference: How Overtraining Experts Harms Model Merging",
+    "pdf_path": "paper-pairs/02-expert-training-duration/horoi-from-memorization-to-parameter-interference.pdf",
+    "excerpts": [
+      {
+        "location": "Abstract, p. 1",
+        "text": "Modern deep learning is increasingly characterized by the use of open-weight foundation models that can be fine-tuned on specialized datasets. This has led to a proliferation of expert models and adapters, often shared via platforms like HuggingFace and AdapterHub. Model merging has recently emerged as an effective way to leverage these existing resources, enabling the composition of capabilities from different model checkpoints. A natural pipeline has thus formed to harness the benefits of transfer learning and amortize sunk training costs: models are pre-trained on general data, fine-tuned on specific tasks, and then multiple checkpoints are merged to obtain a more capable model. A prevailing assumption is that improvements at one stage of this pipeline propagate downstream, leading to gains at subsequent steps. In this work, we challenge that assumption by examining how expert fine-tuning affects model merging. We show that long fine-tuning of experts that optimizes for their individual performance leads to degraded merging performance across vision and language modalities, multiple model scales, and both fully fine-tuned and LoRA-adapted models. We trace this degradation to the memorization of a small set of difficult examples that dominate late fine-tuning steps. This causes negative parameter interference and encodes knowledge that is forgotten during merging. Finally, we demonstrate that task-dependent aggressive early stopping strategies can significantly improve model merging performance."
+      }
+    ]
+  },
+  "paper_b": {
+    "title": "Are We Merging the Right Models? Impact of Expert Training Duration on Model Merging for LLMs",
+    "pdf_path": "paper-pairs/02-expert-training-duration/kozodoi-are-we-merging-the-right-models.pdf",
+    "excerpts": [
+      {
+        "location": "Abstract, p. 1",
+        "text": "Multi-task model merging combines separately trained expert models into a single model that handles all tasks without co-training. Standard practice merges experts at their optimal validation loss. We challenge this convention by systematically studying how training duration of domain experts affects the quality of the merged model. We fine-tune experts on five domains (Math, Code, Instruction Following, Multilingual, and Safety) across three model sizes (Qwen 3.5 0.8B, 2B, and 4B), saving checkpoints from 25% to 500% of the optimal training steps and evaluating five merging methods at each duration. Our findings reveal a striking method-dependent pattern: simple averaging degrades sharply with overfitting, while sparsification-based methods achieve their best performance well past the validation optimum. We formalize this through bias-variance decomposition analysis, drawing a parallel to random forests where averaging benefits from high-variance individual learners. These results suggest that training duration and merging method should be chosen jointly rather than independently."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pair_id": "schaefer-pair1",
+  "paper_a": {
+    "title": "Editing Models with Task Arithmetic",
+    "pdf_path": "paper-pairs/01-task-vector-orthogonality/ilharco-editing-models-with-task-arithmetic.pdf",
+    "excerpts": [
+      {
+        "location": "Section 4.1, Figure 2, p. 5",
+        "text": "To account for the difference in difficulty of the tasks, we normalize accuracy on each task by the accuracy of the model fine-tuned on that task. After normalizing, the performance of fine-tuned models on their respective tasks is one, and so the average performance of using multiple specialized models is also one. As shown in Figure 2, adding pairs of task vectors leads to a single model that outperforms the zero-shot model by a large margin, and is competitive with using two specialized models (98.9% normalized accuracy on average)."
+      },
+      {
+        "location": "Section 6, Figure 5, p. 7",
+        "text": "Similarity between task vectors. In Figure 5, we explore the cosine similarity between task vectors for different tasks, in an effort to understand how multiple models can be collapsed into a single multi-task model via addition (Section 4). We observe that vectors from different tasks are typically close to orthogonal, and speculate that this enables the combination of task vectors via addition with minimal interference."
+      }
+    ]
+  },
+  "paper_b": {
+    "title": "Model Merging with SVD to Tie the KnOTS",
+    "pdf_path": "paper-pairs/01-task-vector-orthogonality/stoica-model-merging-with-svd-to-tie-the-knots.pdf",
+    "excerpts": [
+      {
+        "location": "Section 3.1, p. 4",
+        "text": "Calculating the task-vectors of f^(1) and f^(2) give [1,1] and [−1,1] respectively—making them orthogonal. However, it is trivial to see that merging their model weights catastrophically affects the performance of at least one model."
+      },
+      {
+        "location": "Section 3.1, Figure 2a, pp. 4–5",
+        "text": "FFT models have well-aligned representations. Fig. 2a shows the average pairwise CKAs between the task-updates of the FFT models presented in Ilharco et al. (2023). We observe very high CKA, indicating that the updates between models process information in a way that ensures the intermediate feature activations between their layers are well aligned. This suggests that their updates extract similar information from inputs at each layer, and that merging them would not cause significant disruption—as seen by (Ilharco et al., 2023)."
+      }
+    ]
+  }
+}
