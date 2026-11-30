@@ -13,9 +13,9 @@
     "year": 2024,
     "doi_or_url": "https://arxiv.org/abs/2410.19735v1"
   },
-  "conflicting_claim": "Two task vectors may work well together because they are almost at a right angle.",
+  "conflicting_claim": "Can we use the angle between two task vectors to tell if they will merge well?",
   "conflict_type": "methodological_disagreement",
-  "evidence_a": "Section 4.1, Figure 2 (p. 5): The authors add two CLIP task vectors at a time. On average, the merged model keeps 98.9% of the accuracy of the two separate models. Section 6, Figure 5 (p. 7): Most pairs of vectors are close to a right angle. The authors think this may help keep one task from making the other worse.",
-  "evidence_b": "Section 3.1 (p. 4): In a small example, two vectors are at a right angle. Adding them changes the answers of at least one model, even if the authors change how much of each vector they use. Figure 2a (p. 5) shows that the changes from Paper A's fully fine-tuned CLIP models give similar outputs for the same input.",
-  "explanation": "Both papers agree that the CLIP merge in Paper A works well. Ilharco et al. think the angle may help. Stoica et al. show that a merge can fail even with that angle."
+  "evidence_a": "Section 4.1, Figure 2 (p. 5): The authors add two CLIP task vectors. For each task, they compare the score of the merged model with the score of the model trained for that task. On average, the merged model keeps 98.9% of the score. Section 6, Figure 5 (p. 7): The authors use cosine similarity to check the angles. Most pairs are close to a right angle. The authors think this may help explain why the merge works well.",
+  "evidence_b": "Section 3.1 (p. 4): Stoica et al. say Ilharco et al. use the angle to judge a merge. They show two vectors at a right angle. Adding these vectors still hurts at least one model. In Figure 2a (p. 5), they use CKA to check the layers of Ilharco et al.'s CLIP models. They find that the layers give similar answers to the same input.",
+  "explanation": "Both papers agree that adding the CLIP task vectors works well. Ilharco et al. think the angle may help explain this. Stoica et al. show that a merge can fail even when the vectors are at a right angle. They also find that the model layers give similar results for the same input."
 }
