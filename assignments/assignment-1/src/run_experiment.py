@@ -16,11 +16,11 @@ from urllib.request import Request, urlopen
 
 ASSIGNMENT_DIR = Path(__file__).resolve().parents[1]
 PROMPT_DIR = ASSIGNMENT_DIR / "prompts"
+DEFAULT_PROMPT_VERSION = "v2"
 MODEL = "gemini-4-hydrogen"
 API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 API_REVISION = "2026-05-20"
 INPUT_SOURCES = ("abstracts", "relevant-sections")
-STRATEGIES = ("direct", "compare")
 CONFLICT_TYPES = (
     "contradictory_results",
     "methodological_disagreement",
@@ -42,10 +42,11 @@ ANSWER_SCHEMA = {
 
 
 # Build the prompts for all 12 runs.
-def load_runs() -> list[tuple[Path, str]]:
+def load_runs(prompt_version: str = DEFAULT_PROMPT_VERSION) -> list[tuple[Path, str]]:
+    prompt_dir = PROMPT_DIR if prompt_version == "v1" else PROMPT_DIR / prompt_version
     templates = {
-        name: Template((PROMPT_DIR / f"{name}.txt").read_text(encoding="utf-8"))
-        for name in STRATEGIES
+        name: Template((prompt_dir / f"{name}.txt").read_text(encoding="utf-8"))
+        for name in ("direct", "compare")
     }
     runs = []
     pair_ids = set()
@@ -219,6 +220,10 @@ def run_requests(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--prompt-version", choices=("v1", "v2"), default=DEFAULT_PROMPT_VERSION,
+        help="Version of both prompts (default: %(default)s).",
+    )
+    parser.add_argument(
         "--output-dir", type=Path, default=ASSIGNMENT_DIR / "results",
         help="Where to save runs (default: Assignment 1 results/).",
     )
@@ -232,12 +237,13 @@ def main() -> int:
         parser.error("Set the GEMINI_API_KEY environment variable first.")
 
     try:
-        runs = load_runs()
+        runs = load_runs(args.prompt_version)
         gold_labels = load_gold_labels({path.parent.name for path, _ in runs})
         args.output_dir.mkdir(parents=True, exist_ok=True)
-        run_dir = Path(mkdtemp(prefix="run-", dir=args.output_dir))
+        run_dir = Path(mkdtemp(prefix=f"run-{args.prompt_version}-", dir=args.output_dir))
         print(
-            f"Model: {MODEL}\nResults: {run_dir}\nParallel requests: {args.workers}\n",
+            f"Model: {MODEL}\nPrompt version: {args.prompt_version}\n"
+            f"Results: {run_dir}\nParallel requests: {args.workers}\n",
             flush=True,
         )
         valid_count, match_count = run_requests(api_key, runs, run_dir, args.workers, gold_labels)

@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether cosine-similarity-based selection or random selection achieves better performance when merging ViT-B/32 models.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A states that cosine similarity generally outperforms random block selection in FLEXMERGE, EMR-MERGING, and most other tested cases on 8 tasks, noting TIES-MERGING as an exception due to noisy trimming. In contrast, Paper B reports that random grouping outperforms task-vector cosine-similarity clustering by 1.5 to 3.9 points in seven of eight comparisons over 100 tasks using TA and TSV-M. These opposite findings on the same ViT-B/32 architecture led to selecting contradictory_results, though more information is missing on whether the disagreement stems from the different merging algorithms, the number of tasks, or block selection versus equal-sized expert clustering."
+}

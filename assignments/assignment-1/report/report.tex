@@ -3,6 +3,7 @@
 \usepackage{lmodern}
 \usepackage[margin=24mm]{geometry}
 \usepackage{booktabs}
+\setlength{\intextsep}{4pt plus 2pt minus 2pt}
 
 \title{Assignment 1: Detecting Scientific Conflicts with Prompting\\
   \large Engineering with Generative AI}
@@ -31,7 +32,7 @@
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
-  \caption{Results from three runs. Scores (1--5) are draft averages.}
+  \caption{V1 results from three runs. Scores (1--5) are draft averages.}
   \begin{tabular}{@{}ll*{6}{c}@{}}
     \toprule
     & & \multicolumn{3}{c}{Abstracts} & \multicolumn{3}{c}{Selected sections} \\
@@ -44,6 +45,28 @@
     2 & Comparison & 3/3 & 0/3 & 3.0 & 0/3 & 3/3 & 4.0 \\
     3 & Direct     & 0/3 & 0/3 & 2.0 & 3/3 & 3/3 & 5.0 \\
     3 & Comparison & 0/3 & 0/3 & 2.0 & 0/3 & 3/3 & 5.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% V2 runs: run-v2-ze_c7grf, run-v2-upsio1b4, run-v2-npvhftbj.
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{V2 results from three runs. Scores (1--5) are draft averages.}
+  \begin{tabular}{@{}ll*{6}{c}@{}}
+    \toprule
+    & & \multicolumn{3}{c}{Abstracts} & \multicolumn{3}{c}{Selected sections} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+    Pair & Prompt & Type hits & Claim hits & Mean score & Type hits & Claim hits & Mean score \\
+    \midrule
+    1 & Direct     & 0/3 & 0/3 & 2.0 & 0/3 & 3/3 & 4.0 \\
+    1 & Comparison & 0/3 & 0/3 & 2.0 & 0/3 & 3/3 & 4.0 \\
+    2 & Direct     & 0/3 & 0/3 & 3.0 & 3/3 & 3/3 & 4.0 \\
+    2 & Comparison & 0/3 & 0/3 & 3.0 & 3/3 & 3/3 & 4.0 \\
+    3 & Direct     & 0/3 & 0/3 & 2.0 & 3/3 & 3/3 & 5.0 \\
+    3 & Comparison & 0/3 & 0/3 & 2.0 & 3/3 & 3/3 & 5.0 \\
     \bottomrule
   \end{tabular}
 \end{table}
