@@ -1,6 +1,6 @@
 # Assignment 1: Detecting Scientific Conflicts with Prompting
 
-The script asks Gemini what three pairs of papers disagree on. It uses a [direct prompt](prompts/direct.txt) and a [comparison prompt](prompts/compare.txt). For each pair, it tests both prompts with the abstracts and with parts of the papers. It sends 12 requests in total.
+Each run tests a direct prompt and a comparison prompt on three paper pairs. It tests both prompts with the abstracts and with selected sections, for 12 Gemini requests per run.
 
 ## Run the script
 
@@ -21,16 +21,25 @@ If you use `uv`, put `GEMINI_API_KEY=your_key` in a `.env` file in the main fold
 command uv run --no-project --env-file .env python3 assignments/assignment-1/src/run_experiment.py
 ```
 
+## Prompt versions
+
+The script uses the [V2 direct prompt](prompts/v2/direct.txt) and the [V2 comparison prompt](prompts/v2/compare.txt) by default. To use the [V1 direct prompt](prompts/direct.txt) and the [V1 comparison prompt](prompts/compare.txt), run:
+
+```bash
+python3 assignments/assignment-1/src/run_experiment.py --prompt-version v1
+```
+
 ## Flags
 
 | Flag | What it does |
 | --- | --- |
+| `--prompt-version {v1,v2}` | Picks the version of both prompts. The default is `v2`. |
 | `--workers {1,2}` | Sends one or two requests at a time. The default is two. |
 | `--output-dir PATH` | Sets where to save the results. The default is `assignments/assignment-1/results/`. |
 | `-h`, `--help` | Shows the flags. |
 
 ## Results
 
-The script makes a new folder for each run and shows where it is. It saves results in `abstracts/` and `relevant-sections/`. Each of these has one folder per paper pair. In each pair folder, `direct-model-response.json` and `compare-model-response.json` hold Gemini's answers.
+The script saves each run in a new `run-v1-*` or `run-v2-*` folder. Under `abstracts/` and `relevant-sections/`, each paper pair has its own folder with `direct-model-response.json` and `compare-model-response.json`.
 
 For each valid answer, the terminal shows the conflict type from Gemini and the type from the [gold label](../../paper-pairs/). At the end, it shows how many times the two match.

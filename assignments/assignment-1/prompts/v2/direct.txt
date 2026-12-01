@@ -1,0 +1,31 @@
+What do the two papers mainly disagree on?
+
+Use only the two texts below. If you need more information, say what is missing.
+
+Choose one conflict type:
+- contradictory_results: The two papers give opposite answers to the same question.
+  This can happen even when they use different tests.
+- methodological_disagreement: The papers use different data or do their tests in different ways. This leads to different answers.
+  Use this type if the texts show why the method matters for the result or what we can learn from it.
+- replication_failure: A later paper tries to get the same result as an earlier paper but fails.
+- definition_scope_mismatch: The papers seem to disagree. They may mean different things by the same word. They may also study different groups or test in different situations.
+  Both results may be true in their own cases.
+- effect_size_disagreement: Both papers find a rise in the same thing or both find a fall. The change is much bigger in one paper.
+- outdated_information: New results show that what an older paper said may be wrong.
+
+Read all six types before you choose. If two or more fit, pick the one that best fits the main point. Say which parts of the texts helped you choose.
+
+Return only one JSON object with the three fields below. Each value must be a string.
+- conflicting_claim: Say what the papers mainly disagree on.
+- conflict_type: Give one name from the list above.
+- explanation: Use two to four sentences to say how the papers disagree.
+
+Paper A
+<paper_a>
+$paper_a
+</paper_a>
+
+Paper B
+<paper_b>
+$paper_b
+</paper_b>
