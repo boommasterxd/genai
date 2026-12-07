@@ -1,10 +1,10 @@
 # Assignment 1: Detecting Scientific Conflicts with Prompting
 
-Each run tests a direct prompt and a comparison prompt on three paper pairs. It tests both prompts with the abstracts and with selected sections, for 12 Gemini requests per run.
+Each run tests a direct prompt and a comparison prompt on three paper pairs. The direct prompt asks Gemini what the two papers disagree on. The comparison prompt asks Gemini to compare the studies first. Each run sends separate requests with the abstracts and with selected sections. One run sends 12 Gemini requests in total.
 
 ## Run the script
 
-You need Python 3.9 or newer and an [API key from Google AI Studio](https://aistudio.google.com/apikey) with access to `gemini-4-hydrogen`. The script uses the Python standard library.
+You need Python 3.9 or newer and an [API key from Google AI Studio](https://aistudio.google.com/apikey) with access to `gemini-4-hydrogen`. Python already includes everything the script needs.
 
 Open Bash in the main folder of the repo. Enter your key when asked and run the script:
 
@@ -23,7 +23,7 @@ command uv run --no-project --env-file .env python3 assignments/assignment-1/src
 
 ## Prompt versions
 
-The script uses the [V2 direct prompt](prompts/v2/direct.txt) and the [V2 comparison prompt](prompts/v2/compare.txt) by default. To use the [V1 direct prompt](prompts/direct.txt) and the [V1 comparison prompt](prompts/compare.txt), run:
+The script uses the [V2 direct prompt](prompts/v2/direct.txt) and the [V2 comparison prompt](prompts/v2/compare.txt) by default. To use the [V1 direct prompt](prompts/v1/direct.txt) and the [V1 comparison prompt](prompts/v1/compare.txt), run:
 
 ```bash
 python3 assignments/assignment-1/src/run_experiment.py --prompt-version v1
@@ -42,4 +42,4 @@ python3 assignments/assignment-1/src/run_experiment.py --prompt-version v1
 
 The script saves each run in a new `run-v1-*` or `run-v2-*` folder. Under `abstracts/` and `relevant-sections/`, each paper pair has its own folder with `direct-model-response.json` and `compare-model-response.json`.
 
-For each valid answer, the terminal shows the conflict type from Gemini and the type from the [gold label](../../paper-pairs/). At the end, it shows how many times the two match.
+The script first checks whether each reply has the expected JSON format. For each reply that passes, the terminal shows the conflict type from Gemini and the type from the [gold label](../../paper-pairs/). The gold label is the saved reference answer. At the end, the script shows how many conflict types match.

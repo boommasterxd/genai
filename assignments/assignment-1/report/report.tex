@@ -1,9 +1,25 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=24mm]{geometry}
+\usepackage[hmargin=21mm,vmargin=19.5mm]{geometry}
 \usepackage{booktabs}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\abovecaptionskip}{3pt}
 \setlength{\intextsep}{4pt plus 2pt minus 2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\linespread{0.935}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[C]{\small\url{https://github.com/boommasterxd/genai}}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\pagestyle{plain}
 
 \title{Assignment 1: Detecting Scientific Conflicts with Prompting\\
   \large Engineering with Generative AI}
@@ -12,27 +28,30 @@
 
 \begin{document}
 \maketitle
+\vspace{-22pt}
+
+\noindent\textbf{Use of AI tools.} I used GPT-6.2 Sol to help write the code. Since English is not my first language, I used Qwen4-35B-A3B to help translate parts of the report.
 
 \section{Paper pairs}
-\subsection{Pair 1: Task-vector angles}
-\subsection{Pair 2: Training time}
-\subsection{Pair 3: Grouping experts}
+My starting point was my seminar work on model merging in continual learning. I reread some papers I had used for the seminar and looked for places where they disagreed.
+
+\subsection[Pair 1]{Pair 1\enspace{\normalfont\normalsize\itshape Editing Models with Task Arithmetic / Model Merging with SVD to Tie the KnOTS}}
+Both papers study whether the angle between task vectors predicts a good merge. A task vector shows how model weights change when the model learns one task. \citet{ilharco2023} observed that task vectors from different CLIP tasks are usually close to orthogonal. They suggest that when the vectors are added, the changes for the different tasks may interfere less with each other. \citet{stoica2024} give a simple example with two models. When the models are merged, performance gets worse on one task, even though the angle between the task vectors is 90 degrees. Both papers agree that the CLIP merges work well. The methodological disagreement is about whether the angle alone can predict a good merge.
+\subsection[Pair 2]{Pair 2\enspace{\normalfont\normalsize\itshape From Memorization to Parameter Interference: How Overtraining Experts Harms Model Merging / Are We Merging the Right Models? Impact of Expert Training Duration on Model Merging for LLMs}}
+Both papers study whether training the individual models for longer also makes the TIES merge better. In \citet{horoi2026}, the average TIES test accuracy in the T5-Base LoRA experiment reaches 68.6 percent at 128 steps. It falls by 9.9 percentage points by 2,048 steps, even though the individual models get better. In their experiment, \citet{kozodoi2026} found that the TIES merge scored better when the individual Qwen 3.5 models were trained for longer with QLoRA. For each individual Qwen model, the training step with the lowest validation loss serves as the reference. The TIES merge achieved its best average accuracy when the individual models were trained for three times as many steps. The two studies show contradictory results for TIES.
+\subsection[Pair 3]{Pair 3\enspace{\normalfont\normalsize\itshape Navigating the Accuracy-Size Trade-Off with Flexible Model Merging / Change Partners at Every Layer: Balanced Random Regrouping for Model Merging}}
+Both papers study how to choose which parts of the expert models to merge together. Each paper tests grouping similar parts and choosing merge partners at random. Within each experiment, it compares how accurate the merged model is at the same final model size. Both studies use ViT-B/32. \citet{dhasade2026} apply FlexMerge to eight tasks and select model blocks to merge. In those tests, choosing similar blocks generally scores better than random choice. \citet{li2026} divide 100 expert models into ten equal groups and compare random grouping with grouping by similarity. Random grouping gets higher accuracy in seven of the eight comparisons. The two studies show contradictory results.
 
 \section{Prompts}
-\subsection{Direct prompt}
-\subsection{Comparison prompt}
+The direct prompt (\href{https://github.com/boommasterxd/genai/blob/1add7b6/assignments/assignment-1/prompts/direct.txt}{direct V1}, \href{https://github.com/boommasterxd/genai/blob/1add7b6/assignments/assignment-1/prompts/v2/direct.txt}{direct V2}) asks what the papers disagree on. The comparison prompt (\href{https://github.com/boommasterxd/genai/blob/1add7b6/assignments/assignment-1/prompts/compare.txt}{comparison V1}, \href{https://github.com/boommasterxd/genai/blob/1add7b6/assignments/assignment-1/prompts/v2/compare.txt}{comparison V2}) has Gemini compare their results and methods and name the disagreement. Both ask for the disputed claim, one of six conflict types, and a short explanation in JSON. Gemini often chose the wrong type in V1, so V2 adds extra rules for three types in both prompts. V2's comparison prompt has Gemini find the shared question, compare answers, then choose a type. V2 removes the instruction to keep the paper's uncertainty, e.g. claims using \emph{may}. All tests used Gemini 4 Hydrogen. Each run tested both prompts separately on abstracts and selected sections of three pairs, giving twelve answers. Three runs gave 36 answers per version.
 
 \section{Results}
-% Count a claim as a hit if it names the same point as the gold label.
-% For pair 2, this means the effect of longer training on TIES-Merging.
-% Explanation scores assess the content separately from the conflict type.
-% 1 = wrong, 2 = related but a different claim, 3 = partly right,
-% 4 = mostly right with small gaps, 5 = as good as the gold explanation.
-\begin{table}[htbp]
+V1 and V2 each got the conflict type right in 12 of 36 replies and missed it in two thirds, a high error rate. Type hits count the correct type. Claim hits need the same disagreement as the gold label. Pair 2 asks whether training the models longer helps or hurts the TIES merge. The mean score averages three hand-checked explanation ratings on a 1 to 5 scale (1 wrong, 3 partly right, 5 as good as the gold label), separately from the other measures. With selected sections, type hits rose from 6 of 18 in V1 to 12 of 18 in V2. With abstracts, they fell from 6 of 18 to 0 of 18. Both versions found the exact disagreement in all 18 selected-section replies and in none with abstracts. With selected sections, type hits for the comparison prompt rose from 0 of 9 to 6 of 9, matching the direct prompt, which stayed at 6 of 9. The six extra type hits came from pairs 2 and 3. Mean scores range from 2 to 3 with abstracts and 4 to 5 with selected sections in both versions.
+\begin{table}[H]
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
-  \caption{V1 results from three runs. Scores (1--5) are draft averages.}
+  \caption{V1 results from three runs.}
   \begin{tabular}{@{}ll*{6}{c}@{}}
     \toprule
     & & \multicolumn{3}{c}{Abstracts} & \multicolumn{3}{c}{Selected sections} \\
@@ -49,12 +68,11 @@
   \end{tabular}
 \end{table}
 
-% V2 runs: run-v2-ze_c7grf, run-v2-upsio1b4, run-v2-npvhftbj.
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
-  \caption{V2 results from three runs. Scores (1--5) are draft averages.}
+  \caption{V2 results from three runs.}
   \begin{tabular}{@{}ll*{6}{c}@{}}
     \toprule
     & & \multicolumn{3}{c}{Abstracts} & \multicolumn{3}{c}{Selected sections} \\
@@ -73,8 +91,15 @@
 
 \section{Model error}
 
-\section{What the abstracts leave out}
+In pair 1 with the V2 direct prompt and selected sections, Gemini found the correct point of disagreement in all three runs. The claim is whether the angle between task vectors can predict a good merge. Gemini chose the wrong conflict type, contradictory results, in every run. Its explanations say the papers give ``opposite answers''. Gemini reads Ilharco's suggestion and Stoica's counterexample as two opposite claims. One response also notes that both papers agree the CLIP merges work well.
 
-\section{Use of AI tools}
+\citet{ilharco2023} observed near-right angles in the CLIP experiments and suggested that such angles may explain why addition works with little interference. \citet{stoica2024} built a separate example with two models. The merge makes performance worse on one task, even with a 90-degree angle between the task vectors. The reference type is methodological disagreement, since the dispute is about how reliable the angle is as a measure of a good merge. The main claim and the conflict type are scored as separate measures.
+
+\section{Limits of abstracts}
+Zero of the 36 abstract-only replies found the exact disagreement. In pair 1, the abstracts describe task vectors and model merging but leave out Ilharco's angle observation and Stoica's 90-degree counterexample. In pair 2, Horoi reports that merging performance worsens with longer training, and Kozodoi reports that some methods do better later. This already hints at the conflict, but no concrete TIES result appears, so the exact comparison is missing. In pair 3, Li mentions the advantage of random grouping, but Dhasade's abstract omits the direct comparison of similar and random block choices at equal model size. In these three pairs, the abstracts gave hints. Gemini needed details of the experiments and results from the main text to identify the exact conflict.
+
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{references}
 
 \end{document}

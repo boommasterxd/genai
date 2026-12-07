@@ -43,7 +43,7 @@ ANSWER_SCHEMA = {
 
 # Build the prompts for all 12 runs.
 def load_runs(prompt_version: str = DEFAULT_PROMPT_VERSION) -> list[tuple[Path, str]]:
-    prompt_dir = PROMPT_DIR if prompt_version == "v1" else PROMPT_DIR / prompt_version
+    prompt_dir = PROMPT_DIR / prompt_version
     templates = {
         name: Template((prompt_dir / f"{name}.txt").read_text(encoding="utf-8"))
         for name in ("direct", "compare")
