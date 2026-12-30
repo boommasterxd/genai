@@ -8,7 +8,7 @@
 
 ## Assignment 2
 
-Coming soon
+[README.md](assignments/assignment-2/README.md)
 
 ## Assignment 3
 

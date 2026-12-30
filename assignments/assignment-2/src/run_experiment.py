@@ -142,14 +142,10 @@ def save_metadata(run_dir: Path, variant: str, model: str, runs: list[tuple[Path
     (run_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
 
-# Check the inputs locally and send the prompts only when requested.
+# Run the experiment from the command line.
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variant", choices=INPUT_DIRS, default="baseline")
-    parser.add_argument(
-        "--send", action="store_true",
-        help="Send three requests to Gemini. By default, only check the inputs.",
-    )
     parser.add_argument(
         "--output-dir", type=Path, default=ASSIGNMENT_DIR / "results",
         help="Where to save runs (default: Assignment 2 results/).",
@@ -159,6 +155,10 @@ def main() -> int:
         help="Number of requests to send at once (default: 2).",
     )
     args = parser.parse_args()
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        parser.error("Set the GEMINI_API_KEY environment variable first.")
+
     try:
         experiment = load_experiment()
         runs, sources = load_runs(args.variant)
@@ -166,13 +166,6 @@ def main() -> int:
         print(f"Model: {experiment.MODEL}\nVariant: {args.variant}")
         for pair_id, labels in sources.items():
             print(f"{pair_id}: {len(labels)} passages")
-        if not args.send:
-            print(f"Prepared {len(runs)} prompts. No requests sent.")
-            return 0
-
-        api_key = os.environ.get("GEMINI_API_KEY")
-        if not api_key:
-            parser.error("Set the GEMINI_API_KEY environment variable first.")
         args.output_dir.mkdir(parents=True, exist_ok=True)
         run_dir = Path(mkdtemp(prefix=f"run-{args.variant}-", dir=args.output_dir))
         save_metadata(run_dir, args.variant, experiment.MODEL, runs)
