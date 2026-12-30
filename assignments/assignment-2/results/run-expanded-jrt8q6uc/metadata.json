@@ -1,0 +1,37 @@
+{
+  "started_at": "2026-12-30T14:34:22.648727+00:00",
+  "git_head": "d8f83e033a1053977f92e4563b4e5411d99b29da",
+  "variant": "expanded",
+  "model": "gemini-4-hydrogen",
+  "embedding_model": "BAAI/bge-base-en-v1.5",
+  "chunk_size": 384,
+  "overlap": 48,
+  "top_k": 5,
+  "template_sha256": "ea8bf238c93067e2c9dcedd126c2bcc33a5cd8f707535f002a182bb982da5c5e",
+  "inputs": {
+    "schaefer-pair1": {
+      "input_sha256": "f8cbd65131e1e77c6b7af9db19fbeaa73c1e6916d43935ab6608dd9aa0d861fe",
+      "prompt_sha256": "cc64d924c09b1ea48748ded52dcd223405b27be0bd9e3a4fedf71a1645cf9071",
+      "passages": {
+        "paper_a": 12,
+        "paper_b": 11
+      }
+    },
+    "schaefer-pair2": {
+      "input_sha256": "12e7666d8b7f459d31a79675e0a58eff91244dc93f0fe3bf26801c5225ee536e",
+      "prompt_sha256": "7b3663e84e2caeead268e243b55df9e1ad6d7cdf1c52a8b798f0633112ee9994",
+      "passages": {
+        "paper_a": 15,
+        "paper_b": 13
+      }
+    },
+    "schaefer-pair3": {
+      "input_sha256": "ab5c500bfc59b451d6701a576ef1299d2c20c7b1d09dfee2c7e740a9c26cc607",
+      "prompt_sha256": "fd8ed49b743a47c2d4fccff66228437ced4a9e40b95b3dc79e77138baf0a36cc",
+      "passages": {
+        "paper_a": 12,
+        "paper_b": 12
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 """Retrieve passages from both papers in all three pairs."""
 
+import argparse
 import json
 import re
 from contextlib import chdir
@@ -16,18 +17,15 @@ from sentence_transformers import SentenceTransformer
 from tqdm.auto import tqdm
 from transformers import PreTrainedTokenizerBase
 
+from variants import ASSIGNMENT_DIR, CHUNK_SIZE, INPUT_DIRS, MODEL, OVERLAP, TOP_K
+
 if TYPE_CHECKING:
     from chromadb.api import ClientAPI
 
 
-ASSIGNMENT_DIR = Path(__file__).resolve().parents[1]
 ROOT_DIR = ASSIGNMENT_DIR.parents[1]
 INPUT_DIR = ROOT_DIR / "assignments/assignment-1/inputs/abstracts"
-OUTPUT_DIR = ASSIGNMENT_DIR / "inputs/retrieved"
-MODEL = "BAAI/bge-base-en-v1.5"
-CHUNK_SIZE = 384
-OVERLAP = 48
-TOP_K = 5
+EXCLUDED = ("Front matter", "References")
 HEADERS = (
     "Published as a conference paper at ICLR",
     "From Memorization to Parameter Interference",
@@ -170,13 +168,27 @@ def create_client() -> "ClientAPI":
         return chromadb.EphemeralClient(settings)
 
 
-# Find the five most relevant passages in one paper.
-def retrieve(paper: dict, query: str, encoder: PaperEmbeddings, client: "ClientAPI") -> dict:
+# Keep each hit with its immediate neighbors, in order of the first matching window.
+def expand_hits(documents: list[Document], hits: list[tuple[Document, float]]) -> list:
+    distances = {doc.metadata["index"]: distance for doc, distance in hits}
+    selected = {}
+    for index in distances:
+        for position in range(max(0, index - 1), min(len(documents), index + 2)):
+            doc = documents[position]
+            if doc.metadata["section"] not in EXCLUDED:
+                selected[position] = (doc, distances.get(position))
+    return list(selected.values())
+
+
+# Search one paper at a time so each paper gets the same number of primary hits.
+def retrieve(paper: dict, query: str, encoder: PaperEmbeddings, client: "ClientAPI",
+             variant: str = "baseline") -> dict:
     from langchain_chroma import Chroma
 
     path = ROOT_DIR / paper["pdf_path"]
     documents = list(chunks(path, encoder.model.tokenizer))
-    # Search each paper separately so both contribute the same number of passages.
+    for index, doc in enumerate(documents):
+        doc.metadata["index"] = index
     store = Chroma(
         client=client,
         collection_name=f"rag-{uuid4().hex}",
@@ -186,20 +198,24 @@ def retrieve(paper: dict, query: str, encoder: PaperEmbeddings, client: "ClientA
     store.add_documents(documents)
     # Index every page, but keep author lists and bibliographies out of the evidence.
     hits = store.similarity_search_with_score(
-        query, k=TOP_K,
-        filter={"section": {"$nin": ["Front matter", "References"]}},
+        query, k=TOP_K[variant],
+        filter={"section": {"$nin": list(EXCLUDED)}},
     )
+    if len(hits) != TOP_K[variant]:
+        raise ValueError(f"Too few hits in {path.name}.")
+    if variant == "expanded":
+        hits = expand_hits(documents, hits)
     excerpts = []
     for doc, distance in hits:
-        # Convert cosine distance to cosine similarity.
-        score = 1.0 - distance
+        # A neighbor added for context has no retrieval score.
+        score = None if distance is None else float(1.0 - distance)
         # Floating figures and tables may appear above the section they belong to.
         captions = re.findall(r"\b(?:Figure|Table) \d+(?=[:.]\s+[A-Z])", doc.page_content)
         source = ", ".join(dict.fromkeys(captions)) or doc.metadata["section"]
         excerpts.append({
             "location": f"{source}, p. {doc.metadata['page']}",
             "section": doc.metadata["section"],
-            "score": float(score),
+            "score": score,
             "text": doc.page_content,
         })
     tqdm.write(f"{path.name}: {len(documents)} chunks, {len(hits)} hits")
@@ -208,9 +224,14 @@ def retrieve(paper: dict, query: str, encoder: PaperEmbeddings, client: "ClientA
 
 # Save the retrieved passages in one JSON file per pair.
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--variant", choices=INPUT_DIRS, default="baseline")
+    parser.add_argument("--output-dir", type=Path, help="Write a separate copy of the inputs.")
+    args = parser.parse_args()
+    output = args.output_dir or INPUT_DIRS[args.variant]
     client = create_client()
     encoder = PaperEmbeddings()
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
     with tqdm(total=2 * len(QUERIES), unit="paper", desc="Index and retrieve") as progress:
         for pair_id, query in QUERIES.items():
             # Only the titles and PDF paths come from Assignment 1.
@@ -218,12 +239,17 @@ def main() -> int:
             pair = json.loads(path.read_text(encoding="utf-8"))
             result = {"pair_id": pair_id, "query": query}
             for key in ("paper_a", "paper_b"):
-                result[key] = retrieve(pair[key], query, encoder, client)
+                result[key] = retrieve(pair[key], query, encoder, client, args.variant)
                 progress.update()
-            (OUTPUT_DIR / path.name).write_text(
-                json.dumps(result, indent=2, ensure_ascii=False) + "\n",
-                encoding="utf-8",
-            )
+            target = output / path.name
+            data = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+            if target.exists():
+                if target.read_bytes() != data.encode("utf-8"):
+                    parser.error(f"{target} differs. Use --output-dir to save a new copy.")
+                tqdm.write(f"Verified {target.name}")
+            else:
+                with target.open("x", encoding="utf-8") as file:
+                    file.write(data)
     return 0
 
 

@@ -1,0 +1,154 @@
+{
+  "pair_id": "schaefer-pair1",
+  "query": "How does task vector orthogonality or cosine similarity relate to model merging performance?",
+  "paper_a": {
+    "title": "Editing Models with Task Arithmetic",
+    "pdf_path": "paper-pairs/01-task-vector-orthogonality/ilharco-editing-models-with-task-arithmetic.pdf",
+    "excerpts": [
+      {
+        "location": "Section 5, p. 7",
+        "section": "Section 5",
+        "score": null,
+        "text": "for ﬁne-tuning, starting from the edited model leads to consistently higher accuracy than starting from the pre-trained model. The gains from analogies alone (with no additional data) are roughly the same as that of collecting and annotating around one hundred training samples for the target subpopulation. Kings and queens. We explore whether an image classiﬁer can learn a new categories (e.g., “king”) using data from three related classes that form an analogy relationship (e.g., “queen”, “man” and “woman”). Our results are presented in Appendix E.2, showing that task analogies yield large gains in accuracy over pre-trained models on the new target category, despite having no training data for it."
+      },
+      {
+        "location": "Section 6, p. 7",
+        "section": "Section 6",
+        "score": 0.812229573726654,
+        "text": "6 DISCUSSION In this section, we provide further insight into previous results by exploring the similarity between task vectors for different tasks, as well as the impact of different learning rates and random seeds. Additional analysis are presented in Appendix A, including discussions on the connection between ensembles and weight averaging. We conclude by discussing some limitations of our approach. Similarity between task vectors. In Figure 5, we explore the cosine similarity between task vectors for different tasks, in an effort to understand how multiple models can be collapsed into a single multi-task model via addition (Section 4). We observe that vectors from different tasks are typically close to orthogonal, and speculate that this enables the combination of task vectors via addition with minimal interference. We also observe higher cosine similarities when tasks are semantically similar to each other. For example, the largest cosine similarities in Figure 5 (left) are between MNIST, SVHN and GTSRB, where recognizing digits is essential for the tasks, and between EuroSAT and RESISC45, which are both satellite imagery recognition datasets. This similarity in “task space” could help explain some results in Ilharco et al. [39], where interpolating the weights of a model"
+      },
+      {
+        "location": "Figure 6, Figure 7, p. 8",
+        "section": "Section 6",
+        "score": null,
+        "text": "Multiple fine-tuning models Task vectors (single model) Pre-trained model 10 5 10 4 10 3 Learning rate (log scale) 0.4 0.5 0.6 0.7 0.8 0.9 1.0Average accuracy The impact of learning rate Figure 6: The impact of learning rate when ﬁne-tuning. When adding task vectors from CLIP ViT-L/14 models ﬁnetuned on MNIST and EuroSAT, lower learning rates make the best use of the ﬁne-tuned models, and also correspond to the highest accuracies of the ﬁne-tuned models on the target task. 500 1000 1500 2000 Number of training steps 0.0 0.2 0.4 0.6 0.8 1.0 Cos. sim. between intermediate and final task vectors Cosine similarity of intermediate task vectors MNIST EuroSAT 0 500 1000 1500 2000 Number of training steps 0.6 0.7 0.8 0.9 1.0Accuracy Accuracy of added intermediate task vectors MNIST EuroSAT Figure 7: How task vectors evolve throughout ﬁne-tuning. Left: the cosine similarity between the ﬁnal task vector and task vectors produced at intermediate points during ﬁne-tuning. Right: Accuracy obtained by adding intermediate task vectors from MNIST and EuroSAT. Adding intermediate task vectors can lead to high accuracy, despite ﬁne-tuning for substantially fewer steps. ﬁne-tuned on one task and the pre-trained model weights—in our terminology, applying a single task vector—sometimes improves accuracy on a different task for which no data is available (e.g., applying the MNIST task vector improves accuracy on SVHN). The impact of the learning rate. In Figure 6, we observe that increasing the learning rate degrades accuracy both when using task vectors and when ﬁne-tuning individual models"
+      },
+      {
+        "location": "Figure 4, p. 7",
+        "section": "Section 5",
+        "score": null,
+        "text": "0 50 100 150 200 250 Number of training samples 0.83 0.84 0.85 0.86 0.87 0.88Average accuracy With task vectors Without task vectors Figure 4: Learning about subpopulations via analogy. Combining task vectors from related subpopulations improves accuracy on the target subpopulation, when little or no data from the target supopulation is available. Accuracy is averaged over the four target subpopulations and three CLIP models. Additional details are in Appendix E.3. Cars DTD EuroSATGTSRBKITTI MNIST RESISC45SUN397 SVHN Cars DTD EuroSAT GTSRB KITTI MNIST RESISC45 SUN397 SVHN 1.00 0.02 0.01 0.02 0.01 0.01 0.01 0.02 0.01 0.02 1.00 0.02 0.02 0.01 0.02 0.02 0.02 0.01 0.01 0.02 1.00 0.02 0.01 0.02 0.05 0.02 0.02 0.02 0.02 0.02 1.00 0.01 0.06 0.02 0.02 0.06 0.01 0.01 0.01 0.01 1.00 0.01 0.02 0.02 0.01 0.01 0.02 0.02 0.06 0.01 1.00 0.02 0.01 0.18 0.01 0.02 0.05 0.02 0.02 0.02 1.00 0.03 0.01 0.02 0.02 0.02 0.02 0.02 0.01 0.03 1.00 0.01 0.01 0.01 0.02 0.06 0.01 0.18 0."
+      },
+      {
+        "location": "Figure 5, p. 7",
+        "section": "Section 5",
+        "score": 0.7983392477035522,
+        "text": "01 0.02 0.02 0.02 0.02 0.02 0.01 0.03 1.00 0.01 0.01 0.01 0.02 0.06 0.01 0.18 0.01 0.01 1.00 Cosine similarity between task vectors Figure 5: Task vectors are typically close to orthogonal. The plot shows the cosine similarities between vectors for different tasks, using CLIP. The largest deviations from orthogonality are found when tasks are similar to each other, for instance, for MNIST, SVHN and GTSRB—where recognizing digits is either the task itself (MNIST and SVHN), or a capability needed to solve the task (GTSRB, where the task is trafﬁc sign recognition)—and EuroSAT and RE- SISC45, two satellite imagery recognition datasets. “real dog”, “real lion”, “sketch dog” and “sketch lion” as a running example. We present more details and samples in Appendix E.3. Given a target subpopulation, we create task vectors by ﬁne-tuning three models independently on the remaining subpopulations, and then combine them via task arithmetic, e.g., ˆτsketch lion = τsketch dog + (τreal lion −τreal dog) for the target subpopulation “sketch lion”. We show the results in Figure 4, averaged over the four target subpopulations. Compared to the pre-trained model, task vectors improve accuracy by 3.4 percentage points on average. Moreover, when some data from the target subpopulation is available for ﬁne-tuning, starting from the edited model leads to consistently higher accuracy than starting from the pre-trained model. The gains from analogies alone (with no additional data) are roughly the same as that of collecting and annotating"
+      },
+      {
+        "location": "Section 1, p. 1",
+        "section": "Section 1",
+        "score": null,
+        "text": "task vector from a language model ﬁne-tuned on toxic data [77; 8], reducing the proportion of generations classiﬁed as toxic, with little change in ﬂuency. We also negate task vectors for image classiﬁcation tasks, resulting in substantially lower accuracy on the task we wish to forget with little loss on ImageNet accuracy [16]. ∗Correspondence to gamaga@cs.washington.edu. 1We use the term editing to refer to any intervention done to a model done after the pre-training stage. arXiv:2212.04089v3  [cs.LG]  31 Mar 2023"
+      },
+      {
+        "location": "Figure 1, p. 2",
+        "section": "Section 1",
+        "score": 0.7400522232055664,
+        "text": "Figure 1: An illustration of task vectors and the arithmetic operations we study for editing models. (a) A task vector is obtained by subtracting the weights of a pre-trained model from the weights of the same model after ﬁne-tuning (Section 2). (b) Negating a task vector degrades performance on the task, without substantial changes in control tasks (Section 3). (c) Adding task vectors together improves the performance of the pre-trained model on the tasks under consideration (Section 4). (d) When tasks form an analogy relationship such as supervised and unsupervised learning on two different data sources, it is possible to improve performance on a supervised target task using only vectors from the remaining three combinations of objectives and datasets (Section 5). Learning via addition. Adding task vectors results in better multi-task models, or improved performance on a single task. In Section 4, we add task vectors from various image models (CLIP, Radford et al. [78]) and compare the performance of the resulting model with using multiple specialized ﬁne-tuned models. We ﬁnd that the single resulting model can be competitive with using multiple specialized models. Adding two task vectors maintains 98.9% of the accuracy, and the average performance on the entire set of tasks increases as more task vectors are added. Moreover, adding a task vector from a different task can improve performance on a target task using text models (T5, Raffel et al. [79]). Task analogies. When we can form task analogies of the form “A is to B as C is to D”, combining task vectors from the ﬁrst three tasks improves performance on the fourth, even when little or no training data is available. In Section 5, we show that we can improve domain generalization to a new target task without using labeled"
+      },
+      {
+        "location": "Section 1, p. 2",
+        "section": "Section 1",
+        "score": null,
+        "text": "”, combining task vectors from the ﬁrst three tasks improves performance on the fourth, even when little or no training data is available. In Section 5, we show that we can improve domain generalization to a new target task without using labeled data from that task. More speciﬁcally, accuracy on a sentiment analysis task improves by combining a task vector from a second sentiment analysis dataset and task vectors produced using unlabeled data from both domains. We also use analogies between classifying pictures and sketches of objects to improve accuracy on subgroups where little or no data is available. Overall, editing models with task arithmetic is simple, fast and effective. There is no extra cost at inference time in terms of memory or compute, since we only do element-wise operations on model weights. Moreover, vector operations are cheap, allowing users to experiment quickly with multiple task vectors. With task arithmetic, practitioners can reuse or transfer knowledge from models they create, or from the multitude of publicly available models all without requiring access to data or additional training.2"
+      },
+      {
+        "location": "Figure 15, Figure 16, p. 26",
+        "section": "Appendix D.3",
+        "score": 0.7200326919555664,
+        "text": "2 3 4 5 6 7 8 Number of tasks 0.3 0.4 0.5 0.6Optimal scaling coefficient Optimal scaling coefficient 0.0 0.2 0.4 0.6 0.8 1.0 Scaling coefficient 0.0 0.2 0.4 0.6 0.8 1.0Average normalized□ccuracy Accuracy as a function of the scaling coefficient 2 tasks 3 tasks 4 tasks 5 tasks 6 tasks 7 tasks 8 tasks Figure 15: The effect of scaling coefﬁcients when adding task vectors. Left: Optimal scaling coefﬁcients when adding task vectors. Right: average normalized performance as a function of the scaling coefﬁcient and the number of task vectors. 2 3 4 5 6 7 8 Number of tasks 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 Average normalized performance Task vectors Multiple fine-tuned models Pre-trained model Figure 16: Building multi-task models by adding task vectors. Unlike results shown in Figure 3, here performance is averaged only over the tasks used to build the task vectors in each experiment. produce close to optimal results in many cases, although we recommend tuning this parameter when possible for best results."
+      },
+      {
+        "location": "Appendix D.4, p. 26",
+        "section": "Appendix D.4",
+        "score": 0.7304863929748535,
+        "text": "D.4 ACCURACY ON SUBSETS OF TASKS Complementing our results in the main paper, we show in Figure 16 the average performance for all subsets task vectors, averaged only over the tasks that originated the task vectors (recall that in Figure 3 we presented the normalized accuracy averaged over all tasks). We ﬁnd that for smaller subsets, the single model obtained by adding task vectors matches more closely the performance of multiple specialized models, although that gap increases as the size of the subsets grow."
+      },
+      {
+        "location": "Appendix D.5, p. 26",
+        "section": "Appendix D.5",
+        "score": null,
+        "text": "D.5 IMAGENET EXPERIMENTS In addition to results presented in Section 4.1, we explore whether addition performs well when ﬁne-tuning on a larger-scale dataset, ImageNet. We ﬁne-tune with the same hyper-parameters as described in Appendix B.1, except for using a larger number of steps (4 epochs, around 40 thousand steps), to account for the larger size of ImageNet. We then add the ImageNet task vector with each of the eight task vectors from Section 4.1, measuring accuracy both on ImageNet and on the task from the second task vector. For example, for MNIST, we add the MNIST task vector and the ImageNet task vector, and measure accuracy both on MNIST and on ImageNet. As shown in Figure 17, adding the task vectors produces a single model with high accuracy on both tasks, which in most experiments is competitive with the ﬁne-tuned models on their respective datasets."
+      },
+      {
+        "location": "Appendix D.3, p. 25",
+        "section": "Appendix D.3",
+        "score": null,
+        "text": "D.3 SCALING COEFFICIENTS In Figure 15 (left), we show the optimal scaling coefﬁcients for the experiments where task vectors are added together. Recall that a single scaling coefﬁcient is used for each experiment, regardless of the number of task vectors in the experiment. The variance in the optimal scaling coefﬁcients can be large, highlighting the need for tuning on a case-by-case basis. However, compared to tuning traditional hyper-parameters, tuning the scaling coefﬁcient is less computationally expensive since, unlike most hyper-parameters, the scaling coefﬁcient can be changed without any additional training. In Figure 15 (right), we show the average normalized performance across experiments as we vary the scaling coefﬁcient and the number of task vectors. Scaling coefﬁcients in the range 0.3 to 0.5"
+      }
+    ]
+  },
+  "paper_b": {
+    "title": "Model Merging with SVD to Tie the KnOTS",
+    "pdf_path": "paper-pairs/01-task-vector-orthogonality/stoica-model-merging-with-svd-to-tie-the-knots.pdf",
+    "excerpts": [
+      {
+        "location": "Section 3, p. 4",
+        "section": "Section 3",
+        "score": 0.7297424674034119,
+        "text": "a subspace of size r << min (I, O) over y(i) (Hu et al., 2022). Finally, the parameters of f (i) are given by θ(pt) + τ (i) = {W (pt) 1 + ∆W (i) 1 , . . . , W (pt) j + ∆W (i) j , . . . , W (pt) l + ∆W (i) l }. Merging models. Existing methods merge models by first defining a function (e.g., identity in (Ilharco et al., 2023)) that transforms the task-updates {τ (1), . . . τ (n)}. Second, each update is uniformly scaled via a unique “scaling coefficient”, denoted by α(i) ≥ 0. Third, these updates are summed to create a single set of merged updates, which are then added to the pretrained model weights to obtain the final merged model. Optimal values for α(i) ≥ 0 are selected according to the performance of the merged model on any available data (Ilharco et al., 2023; Yadav et al., 2023; Yu et al., 2024). Although LoRA updates factorize into smaller matrices A and B, we utilize the full-matrix representation ∆W (i) j = BA in all merge operations. We explain this decision in App. A."
+      },
+      {
+        "location": "Section 3.1, p. 4",
+        "section": "Section 3.1",
+        "score": 0.7867382764816284,
+        "text": "3.1 LORA MODELS ARE DIFFICULT TO MERGE Existing full-rank finetuned (FFT) model merging approaches perform well without additional data, even on different tasks (Ilharco et al., 2023; Yadav et al., 2023). However, Tang et al. (2024) observe that the same merging methods encounter significant challenges when merging LoRA finetuned models, even when these are finetuned on the same tasks. Previous works Ilharco et al. (2023); Yadav et al. (2023); Tang et al. (2024) use “task-vector orthogonality” as a proxy for understanding when merging is difficult. This consists of flattening the updates {τ (1), . . . τ (n)} into a vector, and computing the pairwise cosine similarity between them. The intuition is that when the cosine similarity between vectors is near zero (i.e., they are orthogonal), their weights are disentangled and lie in distinct subspaces—enabling them to be merged without interference. Task-vector orthogonality may not reliably measure merge potential. To see why, consider a simple toy example. Let f (1)(x) = W (1) 2 ReLU(W (1) 1 x) and f (2) = W (2) 2 ReLU(W (2) 1 x) be two classification models that transform inputs x ∈ R to some y(1), y(2) ∈ R respectively, where W (1) 1 , W (1) 2 , W (2) 1 , W (2) 2 ∈ R. Let W (1) 2 = 1, W (1) 1 = 1, W (2) 2 = 1, and W (2) 1 = −"
+      },
+      {
+        "location": "Section 3.1, p. 4",
+        "section": "Section 3.1",
+        "score": 0.751781702041626,
+        "text": ", W (2) 1 , W (2) 2 ∈ R. Let W (1) 2 = 1, W (1) 1 = 1, W (2) 2 = 1, and W (2) 1 = −1, and assume that each weight was initialized with 0. Here, f (1) classifies all x ∈ R+ as positive (i.e., y(1) > 0) and all x ∈ R− as negative (i.e., y(2) ≤ 0), while f (2) does the opposite. Calculating the task-vectors of f (1) and f (2) give [1, 1] and [−1, 1] respectively—making them orthogonal. However, it is trivial to see that merging their model weights catastrophically affects the performance of at least one model. Any scaled sum over their weights with an α(i) will preserve one model’s predictions while flipping the other’s. Despite having orthogonal task-vectors, merging the weights of these models is catastrophic. Thus, additional measures may be helpful to understand when models can be merged. Merging is easier when model layers share similar activations. Entezari et al. (2022); Ainsworth et al. (2023); Jordan et al. (2023); Stoica et al. (2024) extensively show that models whose layers extract similar intermediate activations for the same inputs, are easier to merge—even when trained on distinct tasks (Stoica et al., 2024). This often occurs when the weights across models extract the same kinds of meanings in a similar order from the inputs (Entezari et al., 2022; Stoica et al., 2024), and are thus aligned. We posit that understanding model alignment from this perspective"
+      },
+      {
+        "location": "Section 3.1, p. 4",
+        "section": "Section 3.1",
+        "score": null,
+        "text": "kinds of meanings in a similar order from the inputs (Entezari et al., 2022; Stoica et al., 2024), and are thus aligned. We posit that understanding model alignment from this perspective can serve as a helpful tool for understanding the challenges behind merging. One way to measure this is using the centered kernel alignment (CKA) measure (Kornblith et al., 2019). CKA measures the similarity between the intermediate activations of two models, at each layer. CKA values close to one indicate that the models process information similarly—and thus that their weights transform inputs in a functionally aligned manner. When CKA is low, the reverse is true. FFT models have well-aligned representations. Fig. 2a shows the average pairwise CKAs between the task-updates of the FFT models presented in Ilharco et al. (2023). We observe very high CKA, indicating that the updates between models process information in a way that ensures the intermediate feature activations between their layers are well aligned. This suggests that their updates extract similar information from inputs at each layer, and that merging them would not cause significant disruption—as seen by (Ilharco et al., 2023). LoRA models have considerably less aligned representations. Conducting the same CKA analysis on LoRA variants of the same models from (Ilharco et al., 2023) shows that the models exhibit dra-"
+      },
+      {
+        "location": "Section 4, p. 5",
+        "section": "Section 4",
+        "score": null,
+        "text": "≤ k ≤ min (I, O, nr). Here, ∆W (1) = UΣ[V (1)]T ; ∆W (2) = UΣ[V (2)]T ; . . . ; ∆W (n) = UΣ[V (n)]T . With the SVD,"
+      },
+      {
+        "location": "Section 4, p. 6",
+        "section": "Section 4",
+        "score": 0.7501839399337769,
+        "text": "each task-update is decomposed into a shared UΣ term—defining the orthogonal basis for the activations from all task-updates—along with task specific components, [V (i)]T . By construction, each [V (i)]T ’s from any task-update acts to transform the same information (given by UΣ) with any input, thereby increasing their alignment. We visualize this effect in Fig. 2c. Specifically, we compute the CKA between the intermediate activations obtained from passing the same inputs through each [V (1)]T , . . . [V (n)]T of our LoRA models, and averaging over all layers to be merged. We observe that the CKAs are significantly higher compared to Fig. 2b, indicating that the task-updates between LoRA models are substantially more aligned under KnOTS. Applying merge methods. In many cases, we can directly apply existing merging methods on the aligned [V (1)]T , . . . [V (n)]T without modifications. Specifically, we can apply some merging function (e.g., weighted sum a-la-(Ilharco et al., 2023)) over these parameters to obtain a single merged [V (merged)]T . We can then construct the merged update with the remaining SVD components: ∆W (merged) j = UΣ[V (merged)]T , which is finally added to the pre-trained layer weights Wj."
+      },
+      {
+        "location": "Section 5, p. 6",
+        "section": "Section 5",
+        "score": null,
+        "text": "5 EXPERIMENTS AND RESULTS We validate KnOTS across diverse benchmarks spanning both vision and language domains. We first evaluate KnOTS on the popular “per-task” setting across both vision and language tasks (§ 5.2). Here, models finetuned on distinct datasets are merged and then evaluated on each dataset separately. KnOTS consistently improves the capabilities of existing merging methods across all experiments. Second, we study the capabilities of merging methods building general models by introducing a new benchmark (§ 5.3). Despite being very challenging, KnOTS is still capable of uplifting existing merging approaches. Third, we conduct extensive analysis on different facets of KnOTS (§ 5.4)."
+      },
+      {
+        "location": "Section 1, p. 1",
+        "section": "Section 1",
+        "score": null,
+        "text": "2022b; Ilharco et al., 2023; Yadav et al., 2023). Interestingly, existing merging approaches do not always transfer well when applied to models finetuned with parameter efficient finetuning (PEFT) strategies (Tang et al., 2024), such as the extremely popular Low-Rank Adaptation (LoRA) (Hu et al., 2022). We probe into this phenomenon (§ 3) by comparing the pairwise centered kernel alignment (CKA) (Kornblith et al., 2019) between FFT models and their equivalent LoRA finetuned counterparts. While we observe that FFT models have very high CKA—indicating that the finetuning-updates they apply to the respective pretrained weights (we call these “task-updates”) have high alignment, LoRA models exhibit considerably lower CKA. This suggests that the task-updates between different LoRA models process inputs through misaligned subspaces. We hypothesize that aligning these task-updates is crucial to strengthening model merging operations, and propose a data and gradient free approach to do this. Our method, termed KnOTS (Knowledge Orientation Through SVD), builds upon singular value decomposition (SVD) to transform the task-updates of different LoRA models into a shared space, where merging methods can be applied (Fig. 1). Notably, KnOTS is simple and readily slots into ∗Equal Contribution & Corresponding Authors. arXiv:2410.19735v1  [cs.CV]  25 Oct 2024"
+      },
+      {
+        "location": "Figure 1, p. 2",
+        "section": "Section 1",
+        "score": 0.7478296756744385,
+        "text": "Figure 1: The KnOTS method for merging “task-updates” from an arbitrary layer-j of different models. Each weight-update is denoted by ∆W (i) j , where “i” is the ith model. KnOTS first concatenates the updates together and applies the SVD, to obtain U, Σ and a set of concatenated V (i) matrices that each correspond to a particular task. KnOTS then merges the V ’s into a single V (merged) matrix. Finally, KnOTS multiplies the U, Σ and V (merged) to obtain a merged-update to be added to the pretrained model. many existing merging methods. KnOTS first concatenates all the task-updates for a layer, and then decomposes the result with the SVD to obtain: UΣV T (see §4). We observe that in this construction, U consists of vectors that form the orthonormal basis for a shared representation space between all task updates, the non-negative diagonal values in Σ represent the scale associated with each basis vector in the aligned space, and V T is a set of concatenated matrices (one for each task-update) that are all aligned to the common U. KnOTS then applies existing merging methods, such as those of Ilharco et al. (2023); Yadav et al. (2023), to the V T task-matrices and obtains a V (merged) matrix that is still aligned to the common U. After merging, KnOTS constructs the merged model by multiplying the resulting UΣV (merged) into one matrix at every layer, and adding it to the corresponding parameter matrix from the pretrained model. We validate KnOTS on several model merging settings spanning vision and natural language, demonstrating that KnOTS strengthens existing model merging approaches by up"
+      },
+      {
+        "location": "Section 1, p. 2",
+        "section": "Section 1",
+        "score": null,
+        "text": "into one matrix at every layer, and adding it to the corresponding parameter matrix from the pretrained model. We validate KnOTS on several model merging settings spanning vision and natural language, demonstrating that KnOTS strengthens existing model merging approaches by up to 4.3% (§ 5). In addition, we introduce a new benchmark setting aimed at explicitly evaluating a merging method’s ability to create general models. Specifically, we transform the popular eight-vision task merging benchmark originally proposed by Ilharco et al. (2023) to a “joint-evaluation”. Our setting consists of evaluating the performance of arbitrary merged models on the union of all inputs and labels across all eight datasets, without providing the model with any information regarding the dataset a particular example comes from. This contrasts to the existing setting where only labels pertaining to the dataset an example stems from are given to the models to classify. We argue that the joint-evaluation setting is a step towards simulating the ability to create general merged models, capable of preserving the union of all skills captured by their base models (§ 5.3). Notably, KnOTS further improves merging performance in this challenging setting. To summarise, our key contributions are: • We propose KnOTS, a method which aligns task updates from different LoRA models into a shared space, enabling the effective use of existing methods for merging models. • We introduce a new benchmark for measuring model generality by grouping the images and labels across all datasets from the vision benchmark of Ilharco et al. (2023) into a single “joint-task” dataset, and evaluate the ability of models to correctly classify any image across all possible labels."
+      },
+      {
+        "location": "Section 3, p. 3",
+        "section": "Section 3",
+        "score": null,
+        "text": "that θ(pt) = {W (pt) 1 , . . . , W (pt) j , . . . , W (pt) l }. Finetuned models are obtained by applying task-updates to each weight in θ(pt). We denote these updates by τ (i) = {∆W (i) 1 , . . . , ∆W (i) j , . . . , ∆W (i) l }, where ∆W (i) j is the update corresponding to the jth layer in the ith model. As LoRA constrains each update to be low-rank, we let all updates have a rank of r << min (I, O), where I and O represent the input and output dimension. Every ∆W (i) j ∈ RO×I transforms input features x(i) ∈ RI to output features y(i) ∈ RO as follows: y(i) = ∆W (i) j x(i). Due to the low-rank constraint, ∆W (i) j can only act on"
+      }
+    ]
+  }
+}

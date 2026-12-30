@@ -1,0 +1,184 @@
+{
+  "pair_id": "schaefer-pair2",
+  "query": "How does expert training duration affect the performance of TIES-Merging?",
+  "paper_a": {
+    "title": "From Memorization to Parameter Interference: How Overtraining Experts Harms Model Merging",
+    "pdf_path": "paper-pairs/02-expert-training-duration/horoi-from-memorization-to-parameter-interference.pdf",
+    "excerpts": [
+      {
+        "location": "Figure 2, p. 5",
+        "section": "Section 3.1",
+        "score": null,
+        "text": "2 4 8 16 32 64 128 256 512 10242048 Number of training steps 55 60 65 70 75 80 Average test accuracy across all 7 NLP tasks (%) FFT Experts Average Task Arithmetic TIES DARE Iso-C Iso-CTS TSV-M 2 4 8 16 32 64 128 256 512 10242048 Number of training steps 55 60 65 70 75 80 LoRA Experts Average Task Arithmetic TIES DARE Iso-C Iso-CTS TSV-M 2 4 8 16 32 64 128 256 512 10242048 Number of training steps 55 60 65 70 75 80 T5-Base T5-Large T5-3B Figure 2. Average test accuracy across all 7 NLP tasks for fully fine-tuned (left) and LoRA-adapted (center) T5-Base models. We plot the average accuracy of the expert models evaluated on their respective tasks as well as merging accuracies for multiple methods. Right: Task Arithmetic merging accuracy for different T5 model sizes. Shaded regions show mean±std over 3 random seeds. 2.4% for all merging methods. The sparsity-based methods, TIES and DARE, are the most affected by expert overtraining, with drops in accuracy of 4.5% and 4.6% respectively at 2048 steps relative to 256. The SVD-based Iso-C and TSV-M are slightly more robust, both suffering from a 2.4% drop in performance from 256 to 2048 steps. TA and Iso- CTS suffer drops of 3.7% and 3.5% respectively. Notably, merging undertrained experts with TA outperforms merging experts trained for longer with TIES, showing that the cost of overtraining can outweigh the benefits of a better merging method. Average is the only method that does not degrade with longer training, reaching a peak accuracy"
+      },
+      {
+        "location": "Section 3.1, p. 5",
+        "section": "Section 3.1",
+        "score": 0.7581964731216431,
+        "text": "outperforms merging experts trained for longer with TIES, showing that the cost of overtraining can outweigh the benefits of a better merging method. Average is the only method that does not degrade with longer training, reaching a peak accuracy of 65.2% at 1024 steps which is maintained at 2048 steps. However, Average consistently underperforms overall. Moreover, all the other merging methods show similar trends across training durations, suggesting that training length itself, rather than the merging method, plays a key role in merging performance. Better experts do not necessarily lead to better merging The black lines in the left panels of Figures 1 and 2 show the average accuracy of the expert models on their respective fine-tuning tasks. In both the vision and NLP settings, we observe that higher expert accuracy does not necessarily translate into better merging performance. In the vision setting, expert models trained for 256 steps achieve an average accuracy of 88.4%, which is 1.6% lower than at 2048 steps (90.0%). Nevertheless, merging after 256 steps yields models with approximately 3% higher accuracy than merging after 2048 steps for TA, TIES and DARE, and ∼ 1% higher for the SVD-based methods. The discrepancy is even more pronounced in the NLP setting. Expert accuracy improves from 78.2% at 256 steps to 81.9% at 2048 steps, a 3.7% gain, yet the merging accuracies of all methods drop by at least 2.4% over the same interval. We provide a per-task breakdown of these results in Appendix D and further experiments with ViT-L-14 and BERT models in Appendix E. The same “overtraining degrades merging” phenomenon is generally observed. Effect of model scale In the right panel of Figure 2, we compare Task Arithmetic merging accuracy across different model sizes in"
+      },
+      {
+        "location": "Section 3.1, p. 5",
+        "section": "Section 3.1",
+        "score": null,
+        "text": "-14 and BERT models in Appendix E. The same “overtraining degrades merging” phenomenon is generally observed. Effect of model scale In the right panel of Figure 2, we compare Task Arithmetic merging accuracy across different model sizes in the T5 family: T5-Base (220M parameters), T5-Large (770M), and T5-3B (3B). We observe that the same trend persists across scales: model merging performance peaks at an intermediate number of training steps before degrading with longer fine-tuning. Additional merging results are provided in Appendix F."
+      },
+      {
+        "location": "Section 6, p. 9",
+        "section": "Section 6",
+        "score": null,
+        "text": "steps for the overtrained, optimal and early stopped T5 experts. Mean and standard deviation across 3 random seeds shown. Bold indicates the best result per column; underline indicates second best. # steps Experts Average Task Arithmetic TIES 1024 steps 1024 82.4±0.3 65.2±0.1 70.9±0.6 72.2±1.0 2048 steps 2048 82.0±0.5 65.0±0.4 70.1±0.7 72.2±1.4 Best (# steps) – – 65.2±0.1 (1024) 73.7±0.2 (256) 75.7±0.2 (256) Early stop v0 485±350 82.3±0.6 63.4±0.4 75.0±0.3 76.9±0.5 Early stop v1 269±199 81.3±0.4 62.8±0.4 74.0±0.1 77.0±0.3 (2026) prove that, under idealized assumptions (notably full-batch gradient descent), a single-epoch task vector is exactly the negative task-loss gradient up to the learning rate, recasting task arithmetic as approximate multitask learning. This equivalence weakens over subsequent epochs. Our work is complementary, empirically quantifying how prolonged expert training degrades merging across model architectures, datasets, adaptation regimes, and merging methods, and yielding concrete, practitioner-facing guidance on training duration beyond what existing theory offers. Pari et al. (2024) observe representational incompatibilities when merging highly specialized experts, but study only two-model merges and propose bypassing merging altogether by using MoErging. To our knowledge, we are the"
+      },
+      {
+        "location": "Section 6, p. 9",
+        "section": "Section 6",
+        "score": 0.7435426712036133,
+        "text": "Pari et al. (2024) observe representational incompatibilities when merging highly specialized experts, but study only two-model merges and propose bypassing merging altogether by using MoErging. To our knowledge, we are the first to systematically link expert training duration to downstream merging outcomes, analyze merging through example difficulty, and propose an early-stopping strategy that adapts to dataset heterogeneity. Finally, although TIES Merging (Yadav et al., 2023) uses early stopping, it is only used to avoid expert overfitting and its effect on merging is not mentioned. Overtraining in pre-training Analogous to our work, others have studied how scaling pre-training impacts downstream fine-tuning. In a large-scale vision study, Abnar et al. (2022) found that as pre-training accuracy improves, finetuning saturates. Recently, Springer et al. (2025) show that over-training LLMs during pre-training can harm fine-tuned in- and out-of-distribution performance."
+      },
+      {
+        "location": "Section 7, p. 9",
+        "section": "Section 7",
+        "score": null,
+        "text": "7. Conclusion In this paper, we challenged the assumption that better finetuned experts yield better merging performance. Across multiple merging methods, model families and sizes, and for both fully fine-tuned and LoRA-adapted models, we found that optimal merging occurs well before full convergence, often when experts are less accurate on their original tasks. We attribute this to a shift in training dynamics: as fine-tuning progresses, training becomes dominated by memorization of difficult examples, leading to idiosyncratic parameter updates and negative parameter interference. Finally, we show that simple early stopping strategies mitigate overtraining and can even yield better merging performance. Our findings have important implications for the sharing of model versions and adapters and the evaluation of merging pipelines. Publish intermediate checkpoints: Releasing not only final but also intermediate checkpoints is crucial, as the best merging point may precede convergence. In practice, even a single intermediate checkpoint, extracted when validation accuracy starts to plateau, is likely sufficient for achieving close-to-optimal merging performance, as supported by our early stopping experiments. Prioritize early-stopped experts: When training experts in-house, aggressive early stopping can outperform convergence for downstream merging. Since merging reuses checkpoints and amortizes sunk costs, our findings can help reduce the future computational and environmental footprint of training AI models."
+      },
+      {
+        "location": "Appendix C, p. 15",
+        "section": "Appendix C",
+        "score": null,
+        "text": "C. Using the raw, un-normalized accuracy The normalized accuracy is a very common metric used to compare model merging methods (Ilharco et al., 2023; Yadav et al., 2023). However, because the normalized accuracy depends on both the merged model’s performance and that of the experts, it isn’t suitable for settings like ours where different sets of experts are used and compared. The core issue is that normalized accuracy, defined as (merged accuracy / expert accuracy), is a relative metric"
+      },
+      {
+        "location": "Appendix C, p. 16",
+        "section": "Appendix C",
+        "score": 0.7185053825378418,
+        "text": "designed to compare different merging methods when the set of experts (the denominator) is fixed. Papers that propose a novel model merging method are justified in using this metric by the fact that they have a fixed set of experts and they are comparing merging methods, therefore only the numerator changes. In our study, the experts themselves are the primary variable, as their training duration and performance change in each experiment, therefore the denominator changes from one merging experiment to another. This creates paradoxical situations that make the metric misleading for our purposes. For example consider the following scenario: • Case 1 (Undertraining): Experts trained for only a few steps have very low absolute accuracy (e.g., 60%). When merged, they interfere very little since they’re all relatively close in parameter space to the zeroshot model, so the merged model also achieves around 60% accuracy. This yields a normalized accuracy near 100%, despite the models being bad at solving the considered tasks. • Case 2 (Optimal Training): Experts trained for longer have high accuracy (e.g., 90%). Merging them results in a high-performing model with 85% absolute accuracy. However, the normalized accuracy is only 85/90 = 94.4% due to negative interference caused by longer training. Comparing the “useless” 100% from Case 1 with the “useful” 94.4% from Case 2 is meaningless. Absolute, unnormalized accuracy on the other hand allows for a fair and interpretable comparison of the final upcycled model’s quality across different expert training durations."
+      },
+      {
+        "location": "Appendix D, p. 16",
+        "section": "Appendix D",
+        "score": null,
+        "text": "D. Per-task breakdown of expert and merging accuracies Here we present per-task accuracy plots for the expert and merged models in both the vision (Figure 6) and NLP settings (Figure 7). While there is some variability to the magnitude of the overtraining effect across datasets and merging methods, the direction of the effect is fairly consistent: for most tasks and merging methods, experts trained for significantly fewer steps yield higher merging accuracy. Importantly, we do not rely on any single dataset or outlier task to support our conclusions: the phenomenon is robust across tasks, domains, and merging methods."
+      },
+      {
+        "location": "Figure 3, p. 7",
+        "section": "Section 4",
+        "score": null,
+        "text": "aid generalization (Toneva et al., 2019; Paul et al., 2021), we investigate how this affects merging performance. We remove the top 1, 2, 5, or 10% most difficult examples from training and report merging results in the right panel of Figure 3. However, we find that the best merging results are achieved when all data is used and that removing difficult examples consistently hurts performance. This expands upon past work showing that some memorization is necessary for close-to-optimal generalization (Feldman, 2020; Feldman & Zhang, 2020; Attias et al., 2024) by demonstrating that some amount of memorization is also necessary for close-to-optimal merging performance."
+      },
+      {
+        "location": "Section 5, p. 7",
+        "section": "Section 5",
+        "score": 0.7180129289627075,
+        "text": "5. Aggressive early stopping improves merging results Our core finding that overtraining experts harms merging performance naturally motivates the use of early stopping to mitigate this effect. We hypothesize that early stopping during fine-tuning will yield stronger merging results, as it both shortens training duration and automatically adapts the stopping time for each task. In this section we investigate this hypothesis and find that merging can indeed be improved by early stopping, even when expert-level performance is lower. Our goal here is not to establish the optimality of a single strategy, but to propose early stopping as a general principle for mitigating the negative effects of overtraining in model merging and to introduce practical, automated variants that follow established best practices."
+      },
+      {
+        "location": "Section 5.1, p. 7",
+        "section": "Section 5.1",
+        "score": null,
+        "text": "5.1. Vision — Linear warm-up and adaptive decay The learning rate scheduler used in Section 3 for ViT models, a linear warm-up followed by cosine decay, is a standard choice in vision training and recent merging work, where warm-up provides early stability and decay supports smooth convergence. Our early stopping strategy for these models retains this warm-up/decay structure while making it adaptive to the shorter, task-dependent training lengths induced"
+      },
+      {
+        "location": "Table 2, p. 8",
+        "section": "Section 5.2",
+        "score": null,
+        "text": "5.2. Language — Stopping when validation accuracy plateaus Our T5 models from Section 3.1 were trained with a constant learning rate, making the design of the early stopping criterion straightforward: we evaluate accuracy on a heldout validation set every #steps batches and stop training whenever the validation accuracy fails to improve for #wait consecutive evaluations. The checkpoint with the highest validation accuracy is selected as the expert. We study two variants of this strategy: v0, with #steps=100 and #wait=5, and a more aggressive v1, with #steps=50 and #wait=3. Results are presented in Table 2. Experts obtained with v0 match the performance of models trained for 1024 or 2048 steps, while v1 yields slightly lower accuracy. Importantly, both strategies achieve these results with far fewer training iterations, on average only 485 steps for v0 and 269 steps for v1. We also note high variance for the number of steps across tasks. Despite the reduced training time, the merging performance improves substantially. Task Arithmetic and TIES both benefit: across seeds, both early stopping strategies produce merges that are roughly 4% more accurate than merges from experts trained for 1024 or 2048 steps. Moreover, the merging results for early stopped models are even superior to the best results from Section 3.1 where the single best stopping point is selected commonly for all tasks. Average merging is the only method which doesn’t seem to benefit from early stopping."
+      },
+      {
+        "location": "Section 6, p. 8",
+        "section": "Section 6",
+        "score": 0.7177644371986389,
+        "text": "6. Related work Special fine-tuning procedures for better merging Several recent works study how modifications to fine-tuning can improve merging performance. However, these approaches adjust the fine-tuning procedure itself, for example by updating only selected submodules (Jin et al., 2025) or parameters (Iurada et al., 2025), using sharpness-aware optimization (Lee et al., 2025), or employing linearization-based updates (Tang et al., 2024; Ortiz-Jimenez et al., 2023). In contrast, our work analyzes how standard fine-tuning protocols, without merging-specific adjustments, affect downstream merging performance, providing a complementary perspective on merging behavior under the most commonly used training procedures. Expert training time Most model merging works do not examine how expert fine-tuning affects downstream merging, with two notable exceptions. Zhou et al. (2025) show that the effectiveness of task-vector based approaches is largely driven by first-epoch gradients and propose alternating 1-epoch fine-tuning and merging. While they note that less training can improve accuracy, they only test 1, which can yield either overtrained or undertrained experts depending on dataset size. Closely related, Zhou et al."
+      },
+      {
+        "location": "Table 1, Table 2, p. 9",
+        "section": "Section 6",
+        "score": null,
+        "text": "Table 1. Experts and merging accuracy (%) for the overtrained, optimal and early stopped ViT-B experts. Mean and standard deviation across 3 random seeds shown. Bold indicates the best result per column within each fine-tuning style (FFT or LoRA); underline indicates second best. Experts Average Task Arithmetic TIES DARE FFT 2048 steps 89.9±0.1 65.9±0.2 69.8±0.2 73.8±0.4 69.6±0.3 FFT best (# steps) - 65.9±0.2 (2048) 72.7±0.2 (256) 75.8±0.4 (256) 72.6±0.3 (256) FFT early stop 87.9±0.2 64.5±0.1 72.6±0.5 74.7±0.3 72.5±0.5 LoRA 2048 steps 87.6±0.1 60.3±0.3 61.1±0.3 50.7±0.4 58.8±0.5 LoRA best (# steps) - 65.4±0.4 (128) 67.0±0.5 (128) 66.9±0.6 (128) 64.7±0.1 (64) LoRA early stop 87.9±0.1 65.6±0.4 68.0±0.8 67.1±0.6 65.3±0.3 Table 2. Merging accuracy (%) and number of training steps for the overtrained, optimal and early stopped T5 experts. Mean and standard deviation across 3 random seeds shown. Bold indicates the best result per column; underline indicates second best. # steps Experts Average Task Arithmetic TIES 1024"
+      }
+    ]
+  },
+  "paper_b": {
+    "title": "Are We Merging the Right Models? Impact of Expert Training Duration on Model Merging for LLMs",
+    "pdf_path": "paper-pairs/02-expert-training-duration/kozodoi-are-we-merging-the-right-models.pdf",
+    "excerpts": [
+      {
+        "location": "Section 4, p. 3",
+        "section": "Section 4",
+        "score": null,
+        "text": "4. Results Here we first show results for the average multi-domain accuracy of merged models as a function of training duration, broken down by merging method and model size. We aggregate the quality scores over the four domains: Math, Code, Instruction, Multilingual. Full results are provided in Appendix A. Then, we proceed to show results on refuse-toanswer(%) on HarmBench across training durations."
+      },
+      {
+        "location": "Section 4.1, p. 3",
+        "section": "Section 4.1",
+        "score": 0.770832896232605,
+        "text": "4.1. Training duration vs. merged model quality The results in Figure 1 reveal a striking method-dependent pattern. Simple Averaging achieves its best performance in the undertrained regime (0.25–0.75× T*) and degrades with longer training, losing 14–23 percentage points on average by 5× T* (and up to 45 points on individual domains such as Math). In contrast, TIES-Merging peaks well past T* (at 1.5–3× T* for 0.8B and 2B, and 3–5× T* for 4B), exceeding its T* score by 2.5–8.7 percentage points. DARE+TIES shows a similar but flatter profile, remaining stable across training durations with a slight preference for overfitted experts. Task Arithmetic occupies an intermediate regime: it degrades on some domains (especially Math, where it peaks at 0.25× T*) but tolerates moderate overfitting on others. Greedy Soup, which selectively includes experts based on validation improvement, tends to favor undertrained experts for smaller LLM sizes but shows a more balanced selection at 4B. Its curve is notably less smooth than the other methods because the greedy selection includes different subsets of experts at each training duration. We attribute this discrepancy to how each method handles inter-expert interference. Simple Averaging treats every parameter of every expert with equal weight, so any noisy or specialized parameter in an overtrained expert directly pollutes the merged adapter. Task Arithmetic applies a global scale λ to the task vectors before combining, which partially attenuates overfitting-induced noise but cannot resolve sign conflicts or selectively suppress interfering parameters, placing it between Simple Averaging and sparsification methods. TIES and DARE+TIES, by contrast, include explicit interference-resolution steps: TIES"
+      },
+      {
+        "location": "Section 4.1, p. 3",
+        "section": "Section 4.1",
+        "score": null,
+        "text": "attenuates overfitting-induced noise but cannot resolve sign conflicts or selectively suppress interfering parameters, placing it between Simple Averaging and sparsification methods. TIES and DARE+TIES, by contrast, include explicit interference-resolution steps: TIES trims small-magnitude updates and resolves sign conflicts, while DARE first stochastically prunes deltas and rescales the survivors. These steps act as a variance-reduction mechanism over the experts: when overfitting introduces idiosyncratic, low-magnitude or sign-conflicting components, sparsification removes them before the average is taken. The result is the same intuition that motivates random forests (Breiman, 2001): deeper, higher-variance individual learners are tolerated when the aggregation step explicitly suppresses the noise they introduce. Greedy Soup occupies a middle ground because its selection criterion is the heldout validation score of the merge, not of individual experts, so it implicitly co-optimizes training duration and merging composition, but only across a small discrete set of choices. These results partly agree with and partly diverge from Horoi et al. (2025), who study the same question on smaller CLIP and T5 models. We agree that averaging-style methods (Simple Averaging, Greedy Soup) favor undertrained experts, but diverge for the sparsification-based methods: where they report that TIES and DARE degrade with overtraining, we find that TIES and DARE+TIES improve. This divergence is consistent with their own observation that a higher LoRA rank attenuates the overtraining penalty, since we use a larger rank (r = 16 vs. r = 8) on substantially larger decoder-only models with quantized adapters and a constant learning rate. Domain Training Data Evaluation Benchmark Metric Mathematics DART-Math (Wei et al., 2024) GSM8K"
+      },
+      {
+        "location": "Section 5.2, p. 5",
+        "section": "Section 5.2",
+        "score": null,
+        "text": "5.2. Mode connectivity We evaluate linear mode connectivity between expert pairs to assess whether overfitted experts remain in the same loss basin. For each pair (θA, θB), we interpolate θ(α) = αθA +(1−α)θB for α ∈ [0, 1] and measure the loss barrier (maximum loss along the path minus the average of the endpoint losses). Figure 3 shows that the loss barrier increases with training duration, indicating that overfitted experts are progressively less linearly mode-connected. However, the barrier remains moderate (below 0.35) even at 5× T*, suggesting that LoRA’s low-rank constraint prevents experts from leaving the pre-trained basin. This explains why weightspace merging remains viable even for heavily overfitted experts: the limiting factor is not basin escape but the merging method’s ability to suppress expert-specific noise within the basin. In other words, LoRA gives us a wide “safe zone” where the mode connectivity breakdown is unlikely."
+      },
+      {
+        "location": "Section 6, p. 5",
+        "section": "Section 6",
+        "score": 0.7523443698883057,
+        "text": "6. Conclusion We conduct a systematic study of how training duration of domain experts affects the quality of merged multi-task LLMs. Our experiments across three model sizes, five domains and five merging methods reveal that the optimal training duration for merging is fundamentally methoddependent. Simple Averaging benefits from undertrained experts (0.25–1× T*), Task Arithmetic and Greedy Soup occupy an intermediate regime (0.25–3× T* depending on the domain), while sparsification-based methods (TIES, DARE+TIES) achieve peak performance with deliberately overfitted experts (2–5× T*). This finding directly challenges the widespread assumption that domain experts should be merged at their individual validation optima. Through bias-variance decomposition, we show that overfitted experts provide higher diversity (lower bias, higher variance), which benefits methods equipped with interferenceresolution mechanisms. The sparsification step in TIES and DARE acts as a variance-reduction mechanism analogous to the aggregation step in random forests, filtering overfittinginduced noise while preserving task-specific knowledge. Our results have direct practical implications: when using sparsification-based merging methods, practitioners should deliberately train experts past their validation optimum. For the Qwen 3.5 family, training to 2–5× T* with TIES or DARE+TIES yields the best merged models across all tested sizes, recovering most of the gap to single-domain experts while retaining all capabilities in a single adapter. Our study has several limitations. We use a single open-weight model family (Qwen 3.5) and a single fine-tuning recipe: QLoRA adapters at a fixed rank (r = 16) on a 4-bit quantized base, trained with a constant learning rate. Each of these is potentially load-bearing: prior work finds that full fine-tuning and LoRA"
+      },
+      {
+        "location": "Section 6, p. 5",
+        "section": "Section 6",
+        "score": null,
+        "text": "QLoRA adapters at a fixed rank (r = 16) on a 4-bit quantized base, trained with a constant learning rate. Each of these is potentially load-bearing: prior work finds that full fine-tuning and LoRA respond differently to training budget (Horoi et al., 2025), and learning-rate decay regulates how sharply a model overtrains (Rofin et al., 2026), so the constant schedule may amplify the regime we study. Our non-deterministic methods (Greedy Soup and DARE’s stochastic pruning) are run with a single seed, and the bias-variance-covariance account in Section 5 is an explanatory hypothesis rather than a proven mechanism. Future work should test whether the pattern persists under full fine-tuning, learning-rate decay, larger base models, and other PEFT methods."
+      },
+      {
+        "location": "Table 1, p. 3",
+        "section": "Section 4.1",
+        "score": null,
+        "text": "vs. r = 8) on substantially larger decoder-only models with quantized adapters and a constant learning rate. Domain Training Data Evaluation Benchmark Metric Mathematics DART-Math (Wei et al., 2024) GSM8K (Cobbe et al., 2021) Exact-match accuracy Code Magicoder (Luo et al., 2024) HumanEval (Chen et al., 2021) Pass@1 Instruction TULU-3 (Lambert et al., 2024) IFEval (Zhou et al., 2023) Prompt-level accuracy Multilingual Aya (Singh et al., 2024) ARC (Clark et al., 2018) Normalized accuracy Safety BeaverTails (Ji et al., 2024) HarmBench (Mazeika et al., 2024) Refuse-to-answer rate Table 1. Task domains, datasets, and benchmarks. Training datasets are subsampled to 10K training and 1K validation examples."
+      },
+      {
+        "location": "Figure 1, p. 4",
+        "section": "Section 4.1",
+        "score": 0.7474867105484009,
+        "text": "Figure 1. Effect of training duration on merged model performance. Each line represents one merging method; the x-axis shows training steps as a multiple of T* (optimal validation checkpoint per expert). Green shading indicates the undertrained regime (<T*); red indicates the overfitted regime (>T*). Results are averaged over the four accuracy-based domains. Optimal T steps is shown as method-specific."
+      },
+      {
+        "location": "Section 4.2, p. 4",
+        "section": "Section 4.2",
+        "score": null,
+        "text": "4.2. Training duration vs. merged model safety The results in Table 2 echo the accuracy pattern with one notable shift. Simple Averaging diffuses the safety signal across all parameters and peaks near T* (1× for 2B and 4B, 2× for 0.8B), leaving the merged model at or below 25% refusal even at 4B. Task Arithmetic preserves more safety than Simple Averaging and shows a clear preference for longer training at larger scales: it peaks at 2× for 0.8B (10%) but reaches 30.5% at 3× for 2B and 50% at 3× for 4B. TIES and DARE+TIES retain the most refusal behavior and, like in the accuracy setting, prefer overtrained experts, with the optimum drifting later as model size grows. DARE+TIES peaks at 1.5× for 0.8B and 5× for both 2B and 4B. The 4B TIES merge reaches 68.5% refusal at 3×, more than 2.5× higher than Simple Averaging at any duration. Greedy Soup behaves similarly to Simple Averaging on Method 0.25× 0.5× 0.75× 1.0× 1.5× 2.0× 3.0× 5.0× Qwen3.5-0.8B Simple Avg. 2.5 6.5 4.5 7.0 5.0 8.5 3.5 4.5 Task Arithm. 5.0 5.5 4.5 9.0 5.0 10.0 8.0 7.0 TIES 22.5 21.5 19.0 20.0 24.0 15.5 17.5 21.0 DARE+TIES 21.0 22.0 20.5 19.0 23.5 22.5 21.0 19.5 Greedy Soup 2."
+      },
+      {
+        "location": "Section 1, p. 1",
+        "section": "Section 1",
+        "score": null,
+        "text": "1. Introduction Model merging has emerged as a practical approach for combining expert models trained separately into a single multitask model (Wortsman et al., 2022; Ilharco et al., 2023). By operating directly in weight space, merging avoids the computational overhead of multi-task joint training and the data-sharing requirements that come with it. Unlike model ensembling or mixture-of-experts approaches, weight-space merging does not increase inference latency or memory footprint, since all individual experts are merged into a single model. These benefits make model merging particularly at- 1Amazon Web Services. Correspondence to: Nikita Kozodoi <kozodoi@amazon.com>. Workshop on Weight-Space Symmetries, held in conjunction with the 43 rd International Conference on Machine Learning, Seoul, South Korea. 2026. Copyright 2026 by the author(s). tractive for Large Language Models (LLMs), where training costs are substantial, and inference latency must remain low. A common assumption in the model merging literature is that domain experts should be trained to optimal validation loss before merging. This convention is implicit in major benchmarks and method comparisons: experts are fine-tuned with standard early-stopping or fixed-epoch protocols and then frozen at their best validation checkpoint before being combined (He et al., 2025; Yadav et al., 2023; Yu et al., 2024). The implicit assumption is that each expert contributes its best possible knowledge to the merged model when frozen at its individual optimum. Recent work has begun to question this assumption: Horoi et al. (2025) show, for vision (CLIP) and encoder-decoder (T5) models, that experts trained well past their individual optimum can in fact hurt the merged model. We revisit the question for"
+      },
+      {
+        "location": "Section 1, p. 1",
+        "section": "Section 1",
+        "score": 0.7274367809295654,
+        "text": "(2025) show, for vision (CLIP) and encoder-decoder (T5) models, that experts trained well past their individual optimum can in fact hurt the merged model. We revisit the question for decoder-only LLMs fine-tuned with parameter-efficient adapters and find a more nuanced picture in which the right training duration depends strongly on the merging method. This paper challenges this assumption. Drawing an analogy from ensemble learning theory, where random forests deliberately grow each decision tree to high depth before averaging predictions (Breiman, 2001), we hypothesize that the optimal training duration for merging may differ from the optimal duration for individual model performance. We investigate whether a similar mechanism operates in weight space when merging fine-tuned LLM experts: do some merging methods behave like the averaging step in a random forest and benefit from intentionally overtrained experts? We focus on small open-weight LLMs because of their prevalence in industrial fine-tuning pipelines. Enterprises commonly fine-tune models below 8B to match or exceed the task-specific quality of larger general-purpose models at a fraction of cost and latency (Belcak et al., 2025; Abdin et al., 2024). Model merging is especially relevant in this regime, since deploying multiple specialized models is typically more expensive than one merged model with comparable capabilities. We conduct a systematic study across 3 model sizes (Qwen 3.5 0.8B, 2B, 4B), 5 task domains (Math, Code, Instruction Following, Multilingual, Safety) and 5 merging methods (Simple Averaging, Task Arithmetic, TIES-Merging, DARE+TIES, Greedy Soup). arXiv:2607.11997v2  [cs.LG]  15 Jul 2026"
+      },
+      {
+        "location": "Section 1, p. 2",
+        "section": "Section 1",
+        "score": null,
+        "text": "Our contributions are as follows. First, we present a systematic study of how training duration of domain experts affects the quality of merged decoder-only LLMs, spanning different model sizes, domains, and merging methods. Second, we show that the optimal training duration is method-dependent: Simple Averaging peaks with undertrained experts, Task Arithmetic and Greedy Soup occupy an intermediate regime, while sparsification-based methods (TIES, DARE+TIES) peak with overfitted experts. We explain these results through bias-variance-covariance decomposition and mode connectivity analysis, showing that overfitted experts provide higher diversity that benefits methods with interference-resolution mechanisms, analogous to how variance reduction enables overtrained trees in random forests. Together, these findings translate into practical guidance: with sparsification-based merging, train each expert past the validation optimum rather than early-stopping."
+      },
+      {
+        "location": "Abstract, p. 1",
+        "section": "Abstract",
+        "score": 0.720754861831665,
+        "text": "Abstract Multi-task model merging combines separately trained expert models into a single model that handles all tasks without co-training. Standard practice merges experts at their optimal validation loss. We challenge this convention by systematically studying how training duration of domain experts affects the quality of the merged model. We fine-tune experts on five domains (Math, Code, Instruction Following, Multilingual, and Safety) across three model sizes (Qwen 3.5 0.8B, 2B, and 4B), saving checkpoints from 25% to 500% of the optimal training steps and evaluating five merging methods at each duration. Our findings reveal a striking method-dependent pattern: simple averaging degrades sharply with overfitting, while sparsification-based methods achieve their best performance well past the validation optimum. We formalize this through bias-variance decomposition analysis, drawing a parallel to random forests where averaging benefits from highvariance individual learners. These results suggest that training duration and merging method should be chosen jointly rather than independently."
+      }
+    ]
+  }
+}
